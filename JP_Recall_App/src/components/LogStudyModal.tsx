@@ -156,7 +156,7 @@ export default function LogStudyModal({
 
     return (
         <div
-            className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm sm:p-6"
+            className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4 backdrop-blur-sm sm:p-6"
             onClick={(event) => {
                 if (event.target === event.currentTarget) requestClose();
             }}
@@ -167,38 +167,19 @@ export default function LogStudyModal({
                 aria-modal="true"
                 aria-labelledby="log-study-title"
                 aria-describedby="log-study-description"
-                className="flex max-h-[min(90vh,780px)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#344256] bg-[#141D29] shadow-2xl shadow-black/50"
+                className="flex max-h-[min(90vh,780px)] w-full max-w-[560px] flex-col overflow-hidden rounded-2xl border border-[#E1E4EC] bg-white shadow-2xl shadow-slate-900/25"
             >
-                <header className="flex items-start gap-4 border-b border-[#293648] px-5 py-5 sm:px-7">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#B8954B]/20 bg-[#B8954B]/10 text-[#D6B66A]">
-                        <svg
-                            aria-hidden="true"
-                            className="h-5 w-5"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth={1.8}
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M12 5v14m-7-7h14"
-                            />
-                        </svg>
-                    </span>
+                <header className="flex items-start justify-between gap-4 px-5 pb-1 pt-5 sm:px-6 sm:pt-6">
                     <div className="min-w-0 flex-1">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8291A5]">
-                            Study session
-                        </p>
                         <h2
                             id="log-study-title"
-                            className="mt-1 text-xl font-bold tracking-tight text-[#F3F4F6]"
+                            className="text-xl font-semibold tracking-tight text-[#14161F]"
                         >
                             Log study
                         </h2>
                         <p
                             id="log-study-description"
-                            className="mt-1 text-sm text-[#8291A5]"
+                            className="mt-1 text-sm text-[#6B7185]"
                         >
                             Record a topic and choose when you want to review it.
                         </p>
@@ -208,7 +189,7 @@ export default function LogStudyModal({
                         aria-label="Close log study dialog"
                         onClick={requestClose}
                         disabled={isSaving}
-                        className="rounded-lg p-2 text-[#8291A5] transition-colors hover:bg-white/[0.05] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8954B] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="shrink-0 rounded-lg p-1.5 text-[#8A90A2] transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <svg
                             aria-hidden="true"
@@ -232,11 +213,11 @@ export default function LogStudyModal({
                     noValidate
                     className="flex min-h-0 flex-1 flex-col"
                 >
-                    <div className="min-h-0 flex-1 space-y-7 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
+                    <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-5 py-5 sm:px-6">
                         <div>
                             <label
                                 htmlFor="log-study-topic"
-                                className="block text-sm font-medium text-[#E5E7EB]"
+                                className="block text-[13px] font-medium text-[#2B2F40]"
                             >
                                 What topic did you study?
                             </label>
@@ -257,16 +238,15 @@ export default function LogStudyModal({
                                 aria-describedby={
                                     topicError ? "log-study-topic-error" : undefined
                                 }
-                                className={`mt-2 w-full rounded-lg border bg-[#111923] px-4 py-3 text-base text-[#F3F4F6] placeholder:text-[#8291A5] focus:outline-none focus:ring-1 ${
-                                    topicError
-                                        ? "border-red-400 focus:border-red-400 focus:ring-red-400"
-                                        : "border-[#344256] focus:border-[#B8954B] focus:ring-[#B8954B]"
-                                }`}
+                                className={`mt-2 h-11 w-full rounded-[10px] border bg-white px-3.5 text-sm text-[#14161F] placeholder:text-[#9AA0B2] focus:outline-none focus:ring-[3px] ${topicError
+                                        ? "border-rose-400 focus:border-rose-400 focus:ring-rose-400/20"
+                                        : "border-[#D9DDE7] focus:border-indigo-600 focus:ring-indigo-600/15"
+                                    }`}
                             />
                             {topicError && (
                                 <p
                                     id="log-study-topic-error"
-                                    className="mt-2 text-sm text-red-300"
+                                    className="mt-2 text-sm text-rose-600"
                                 >
                                     {topicError}
                                 </p>
@@ -292,32 +272,28 @@ export default function LogStudyModal({
                             }}
                         />
 
-                        <div className="flex items-center gap-3 rounded-xl border border-[#B8954B]/20 bg-[#B8954B]/5 px-4 py-3">
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#B8954B]/10 text-[#D6B66A]">
-                                <svg
-                                    aria-hidden="true"
-                                    className="h-[18px] w-[18px]"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                    strokeWidth={1.75}
-                                >
-                                    <circle cx="12" cy="12" r="9" />
-                                    <path
-                                        strokeLinecap="round"
-                                        d="M12 11v5m0-8h.01"
-                                    />
-                                </svg>
-                            </span>
-                            <p className="text-sm leading-relaxed text-[#CBD5E1]">
-                                Missed reviews stay on your schedule until you revisit them.
-                            </p>
+                        <div className="flex items-center gap-2 text-[13px] text-[#6B7185]">
+                            <svg
+                                aria-hidden="true"
+                                className="h-4 w-4 shrink-0 text-[#8A90A2]"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth={1.75}
+                            >
+                                <circle cx="12" cy="12" r="9" />
+                                <path
+                                    strokeLinecap="round"
+                                    d="M12 11v5m0-8h.01"
+                                />
+                            </svg>
+                            <p>Missed reviews stay on your schedule until you revisit them.</p>
                         </div>
 
                         {saveError && (
                             <p
                                 role="alert"
-                                className="rounded-lg border border-red-400/20 bg-red-400/10 px-3 py-2.5 text-sm text-red-300"
+                                className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-600"
                             >
                                 {saveError}
                             </p>
@@ -326,7 +302,7 @@ export default function LogStudyModal({
                             <p
                                 role="status"
                                 aria-live="polite"
-                                className="flex items-start gap-2 text-sm text-[#D6B66A]"
+                                className="flex items-start gap-2 text-sm text-emerald-700"
                             >
                                 <svg
                                     aria-hidden="true"
@@ -347,19 +323,19 @@ export default function LogStudyModal({
                         )}
                     </div>
 
-                    <footer className="flex flex-col-reverse gap-3 border-t border-[#293648] bg-[#111923] px-5 py-4 sm:flex-row sm:justify-end sm:px-7">
+                    <footer className="flex flex-col-reverse gap-3 border-t border-[#E8EAF1] bg-[#FAFAFC] px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
                         <button
                             type="button"
                             onClick={requestClose}
                             disabled={isSaving}
-                            className="rounded-lg border border-[#344256] px-5 py-2.5 text-sm font-medium text-[#CBD5E1] transition-colors hover:bg-white/[0.05] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8954B] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="h-[38px] rounded-[9px] border border-[#D9DDE7] bg-white px-4 text-sm font-medium text-[#475569] transition-colors hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             Close
                         </button>
                         <button
                             type="submit"
                             disabled={isSaving}
-                            className="rounded-lg bg-[#B8954B] px-5 py-2.5 text-sm font-semibold text-[#111827] transition-colors hover:bg-[#D6B66A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B66A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111923] disabled:cursor-not-allowed disabled:opacity-60"
+                            className="h-[38px] rounded-[9px] bg-indigo-600 px-[18px] text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                         >
                             {isSaving ? "Saving..." : "Save topic"}
                         </button>

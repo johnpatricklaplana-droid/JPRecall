@@ -1,4 +1,3 @@
-
 import { useRef, useState } from "react";
 import { getDateStatus, type DateStatus } from "../helpers/dateHelper";
 import type { Review } from "../types/types";
@@ -14,14 +13,6 @@ function formatScheduledDate(value: string) {
     const [year, month, day] = value.slice(0, 10).split("-").map(Number);
 
     return new Date(year, month - 1, day).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-    });
-}
-
-function formatCreatedDate(value: string) {
-    return new Date(value).toLocaleDateString("en-US", {
         month: "short",
         day: "numeric",
         year: "numeric",
@@ -95,7 +86,7 @@ function ActionMenu({
     };
 
     return (
-        <div className="group/menu relative z-20 shrink-0">
+        <div className="group/menu relative z-20 shrink-0 focus-within:z-40 hover:z-40">
             <button
                 ref={triggerRef}
                 type="button"
@@ -103,34 +94,34 @@ function ActionMenu({
                 aria-haspopup="true"
                 onMouseEnter={updateMenuPosition}
                 onFocus={updateMenuPosition}
-                className="rounded-lg p-2 text-[#8291A5] transition-colors hover:bg-white/[0.07] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B66A]"
+                className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
                 <svg
                     className="h-5 w-5"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                 >
-                    <circle cx="12" cy="5" r="1.7" />
-                    <circle cx="12" cy="12" r="1.7" />
-                    <circle cx="12" cy="19" r="1.7" />
+                    <circle cx="12" cy="5" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="12" cy="19" r="1.6" />
                 </svg>
             </button>
 
             {/* Automatically changes dropdown direction */}
             <div
                 className={`absolute right-0 z-50 hidden w-48 group-hover/menu:block group-focus-within/menu:block ${opensUp
-                        ? "bottom-full pb-2"
-                        : "top-full pt-2"
+                    ? "bottom-full pb-2"
+                    : "top-full pt-2"
                     }`}
             >
-                <div className="overflow-hidden rounded-xl border border-[#344256] bg-[#17212D] p-1.5 shadow-xl shadow-black/40">
+                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10">
 
                     <button
                         type="button"
-                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-[#CBD5E1] transition hover:bg-white/[0.07] hover:text-white"
+                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
                     >
                         <svg
-                            className="h-4 w-4 text-[#94A3B8]"
+                            className="h-4 w-4 text-slate-400"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -147,9 +138,11 @@ function ActionMenu({
 
                     <button
                         type="button"
-                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-[#CBD5E1] transition hover:bg-white/[0.07] hover:text-white"
+                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
                     >
-                        <CalendarIcon />
+                        <span className="text-slate-400">
+                            <CalendarIcon />
+                        </span>
                         Reschedule
                     </button>
 
@@ -157,7 +150,7 @@ function ActionMenu({
                         type="button"
                         disabled={isMarking}
                         onClick={() => onMarkReviewed(review)}
-                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-emerald-400 transition hover:bg-emerald-400/10 hover:text-emerald-300 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-emerald-600 transition hover:bg-emerald-50 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <svg
                             className="h-4 w-4"
@@ -175,12 +168,12 @@ function ActionMenu({
                         {isMarking ? "Marking..." : "Mark as reviewed"}
                     </button>
 
-                    <div className="my-1 border-t border-white/[0.08]" />
+                    <div className="my-1 border-t border-slate-100" />
 
                     <button
                         type="button"
                         onClick={() => onDelete(review)}
-                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-red-400 transition hover:bg-red-400/10 hover:text-red-300"
+                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-rose-500 transition hover:bg-rose-50 hover:text-rose-600"
                     >
                         <svg
                             className="h-4 w-4"
@@ -218,79 +211,56 @@ export default function DynamicBox({
         DateStatus,
         {
             indicator: string;
-            badge: string;
-            card: string;
-            label: string;
+            statusText: string;
         }
     > = {
         today: {
-            indicator: "bg-[#E5B94F]",
-            badge: "bg-[#E5B94F]/10 text-[#E5C77E]",
-            card: "border-[#B8954B]/30 hover:border-[#B8954B]/60",
-            label: "TODAY",
+            indicator: "bg-indigo-500",
+            statusText: "text-indigo-600",
         },
         past: {
-            indicator: "bg-[#C77B63]",
-            badge: "bg-[#C77B63]/10 text-[#D99A83]",
-            card: "border-white/[0.07] hover:border-[#C77B63]/40",
-            label: "OVERDUE",
+            indicator: "bg-rose-500",
+            statusText: "text-rose-500",
         },
         future: {
-            indicator: "bg-emerald-400",
-            badge: "bg-emerald-400/10 text-emerald-400",
-            card: "border-white/[0.07] hover:border-emerald-400/30",
-            label: "UPCOMING",
+            indicator: "bg-emerald-500",
+            statusText: "text-emerald-600",
         },
     };
 
     const style = styles[status];
 
+    const statusLabel =
+        status === "past"
+            ? `${daysOverdue} ${daysOverdue === 1 ? "day" : "days"} overdue`
+            : status === "today"
+                ? "Today"
+                : "Upcoming";
+
     return (
-        <article
-            className={`group relative flex min-w-0 items-center gap-4 rounded-xl border bg-[#141D29] px-4 py-3.5 transition-all duration-200 hover:bg-[#192433] ${style.card}`}
-        >
+        <article className="group relative flex min-w-0 items-center gap-3 rounded-lg px-3 py-3.5 transition-colors hover:bg-slate-50/80">
             <span
-                className={`h-2.5 w-2.5 shrink-0 rounded-full ${style.indicator}`}
+                className={`h-2 w-2 shrink-0 rounded-full ${style.indicator}`}
             />
 
-            <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                <div className="min-w-0">
-                    <h3 className="truncate text-sm font-semibold text-[#E5E7EB] transition-colors group-hover:text-white sm:text-[15px]">
-                        {review.name}
-                    </h3>
+            <div className="min-w-0 flex-1">
+                <h3
+                    title={review.name}
+                    className="truncate text-sm font-semibold text-slate-800"
+                >
+                    {review.name}
+                </h3>
 
-                    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#8291A5]">
-                        <span
-                            className={`rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide ${style.badge}`}
-                        >
-                            {style.label}
-                        </span>
-
-                        <span>
-                            {status === "past"
-                                ? `Due ${formatScheduledDate(review.scheduled_at)}`
-                                : status === "today"
-                                    ? "Scheduled for today"
-                                    : `Scheduled ${formatScheduledDate(review.scheduled_at)}`}
-                        </span>
-
-                        {status === "future" && (
-                            <>
-                                <span className="text-[#526176]">·</span>
-                                <span>
-                                    Added {formatCreatedDate(review.created_at)}
-                                </span>
-                            </>
-                        )}
-                    </div>
-                </div>
-
-                {status === "past" && (
-                    <span className="hidden shrink-0 text-xs text-[#D99A83] sm:block">
-                        {daysOverdue} {daysOverdue === 1 ? "day" : "days"} overdue
-                    </span>
-                )}
+                <p className="mt-0.5 text-xs text-slate-400">
+                    Due {formatScheduledDate(review.scheduled_at)}
+                </p>
             </div>
+
+            <span
+                className={`shrink-0 text-xs font-semibold ${style.statusText}`}
+            >
+                {statusLabel}
+            </span>
 
             <ActionMenu
                 review={review}

@@ -1,6 +1,5 @@
-
 import { useEffect, useMemo, useState } from "react";
-import { BrainCircuit, RotateCcw, Search, Trash2 } from "lucide-react";
+import { RotateCcw, Search, Trash2 } from "lucide-react";
 import { supabase } from "../lib/supbase";
 import ReviewSchedulePicker from "../components/ReviewSchedulePicker";
 import SkeletonBlock from "../components/SkeletonBlock";
@@ -24,6 +23,10 @@ const formatMemoryDate = (value: string) =>
         day: "numeric",
         year: "numeric",
     });
+
+// Shared column layout so the header and every row line up.
+const ROW_GRID =
+    "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 sm:grid-cols-[minmax(0,1fr)_112px_212px] sm:gap-x-4";
 
 export default function LongTermMemoryPage() {
     const [topics, setTopics] = useState<Review[]>([]);
@@ -206,229 +209,192 @@ export default function LongTermMemoryPage() {
         }
     };
 
-    const thisMonth = topics.filter((topic) => {
-        const saved = new Date(topic.created_at);
-        const now = new Date();
-        return (
-            saved.getFullYear() === now.getFullYear() &&
-            saved.getMonth() === now.getMonth()
-        );
-    }).length;
-
-
     return (
         <>
-            <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)] xl:grid-cols-[400px_minmax(0,1fr)]">
-                    <aside className="rounded-2xl border border-[#293648] bg-[#111923] p-6 shadow-sm sm:sticky sm:top-7 sm:p-7">
-                        <div className="flex items-start justify-between gap-3">
-                            <div>
-                                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8291A5]">
-                                    KNOWLEDGE ARCHIVE
-                                </p>
-                                <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#F3F4F6]">
-                                    Memory Library
-                                </h1>
-                            </div>
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#B8954B]/20 bg-[#B8954B]/10 text-[#E5C77E]">
-                                <BrainCircuit className="h-5 w-5" strokeWidth={1.8} />
-                            </div>
-                        </div>
-
-                        <p className="mt-2 text-sm text-[#8291A5]">
-                            Topics you have completed reviewing.
+            <div className="min-h-screen bg-[#F7F8FB] font-sans">
+                <div className="mx-auto w-full max-w-[1100px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+                    {/* Header */}
+                    <header>
+                        <h1 className="text-3xl font-semibold tracking-tight text-[#14161F] sm:text-[34px]">
+                            Memory Library
+                        </h1>
+                        <p className="mt-1.5 text-sm text-[#6B7185] sm:text-[15px]">
+                            Browse the topics you have already mastered.
                         </p>
+                    </header>
 
-                        <div className="mt-9 rounded-xl border border-[#344256] bg-[#182330] p-5">
-                            <p className="text-sm font-medium text-[#94A3B8]">Stored topics</p>
-                            <div className="mt-2 flex items-end justify-between gap-3">
-                                <span className="text-5xl font-bold tracking-tight text-white">
-                                    {isLoading ? (
-                                        <SkeletonBlock className="h-12 w-16" />
-                                    ) : fetchError ? (
-                                        "—"
-                                    ) : (
-                                        topics.length
-                                    )}
-                                </span>
-                                <span className="mb-1 text-xs text-[#8291A5]">
-                                    In long-term memory
-                                </span>
-                            </div>
-                        </div>
+                    {/* Search + count */}
+                    <div className="mt-6 flex h-[46px] items-center gap-3 rounded-xl border border-[#D9DDE7] bg-white px-4 shadow-sm transition-colors focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20">
+                        <Search
+                            size={18}
+                            className="shrink-0 text-[#8A90A2]"
+                            aria-hidden="true"
+                        />
+                        <input
+                            type="search"
+                            value={search}
+                            onChange={(event) => setSearch(event.target.value)}
+                            placeholder="Search your memory library..."
+                            aria-label="Search your memory library"
+                            className="h-full w-full min-w-0 bg-transparent text-sm text-[#14161F] outline-none placeholder:text-[#9AA0B2]"
+                        />
+                        <span className="shrink-0 text-[13px] text-[#6B7185]">
+                            {isLoading ? (
+                                <SkeletonBlock className="h-3 w-16" />
+                            ) : fetchError ? (
+                                "— topics"
+                            ) : (
+                                `${filteredTopics.length} topics`
+                            )}
+                        </span>
+                    </div>
 
-                        <div className="mt-8">
-                            <h2 className="text-sm font-semibold text-[#E5E7EB]">Library breakdown</h2>
-                            <div className="mt-4 space-y-2">
-                                <div className="flex items-center justify-between rounded-lg border border-white/[0.045] bg-white/[0.025] px-4 py-3.5">
-                                    <span className="flex items-center gap-3 text-sm font-medium text-[#E5C77E]">
-                                        <span className="h-2.5 w-2.5 rounded-full bg-[#E5B94F]" />
-                                        Reviewed this month
-                                    </span>
-                                    {isLoading ? (
-                                        <SkeletonBlock className="h-6 w-8" />
-                                    ) : (
-                                        <span className="text-lg font-semibold tabular-nums text-[#E5E7EB]">
-                                            {fetchError ? "—" : thisMonth}
-                                        </span>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-                    </aside>
-
-                    <main className="min-w-0">
-                        <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
-                            <div>
-                                <h2 className="text-2xl font-bold tracking-tight text-[#F3F4F6]">
-                                    Memory Library
-                                </h2>
-                                <p className="mt-1 text-sm text-[#8291A5]">
-                                    Browse the topics you have already mastered.
-                                </p>
-                            </div>
-                            <span className="rounded-lg border border-[#293648] bg-[#111923] px-3 py-1.5 text-xs text-[#94A3B8]">
-                                {isLoading ? (
-                                    <SkeletonBlock className="h-3 w-16" />
-                                ) : fetchError ? (
-                                    "— topics"
-                                ) : (
-                                    `${filteredTopics.length} topics`
-                                )}
-                            </span>
-                        </div>
-
-                        <div className="mb-4 flex items-center gap-3 rounded-xl border border-[#293648] bg-[#111923] px-4 py-3.5 transition-colors focus-within:border-[#526477]">
-                            <Search size={18} className="shrink-0 text-[#8291A5]" />
-                            <input
-                                type="search"
-                                value={search}
-                                onChange={(event) => setSearch(event.target.value)}
-                                placeholder="Search your memory library..."
-                                className="w-full bg-transparent text-sm text-[#E5E7EB] outline-none placeholder:text-[#8291A5]"
-                            />
+                    {/* Topics table */}
+                    <div className="mt-4 overflow-hidden rounded-xl border border-[#E1E4EC] bg-white shadow-sm">
+                        <div
+                            className={`${ROW_GRID} hidden h-10 border-b border-[#E1E4EC] bg-[#F3F4F9] text-xs font-medium text-[#6B7185] sm:grid`}
+                        >
+                            <span>Topic</span>
+                            <span>Stored</span>
+                            <span className="text-right">Actions</span>
                         </div>
 
                         {isLoading ? (
                             <div
                                 role="status"
                                 aria-label="Loading memory library"
-                                className="space-y-2.5"
+                                className="divide-y divide-[#ECEEF4]"
                             >
                                 <span className="sr-only">Loading memory library...</span>
                                 {Array.from({ length: 4 }, (_, index) => (
-                                    <article
+                                    <div
                                         key={index}
                                         aria-hidden="true"
-                                        className="flex flex-wrap items-center gap-4 rounded-xl border border-white/[0.07] bg-[#141D29] px-4 py-3.5 sm:flex-nowrap"
+                                        className={`${ROW_GRID} min-h-[60px] py-3`}
                                     >
-                                        <SkeletonBlock className="h-2.5 w-2.5 shrink-0 rounded-full" />
-                                        <div className="min-w-0 flex-1">
-                                            <SkeletonBlock className="h-4 w-2/5 max-w-48" />
-                                            <div className="mt-2 flex flex-wrap items-center gap-2">
-                                                <SkeletonBlock className="h-4 w-16 rounded" />
-                                                <SkeletonBlock className="h-3 w-28" />
-                                            </div>
+                                        <SkeletonBlock className="h-4 w-2/5 max-w-56" />
+                                        <SkeletonBlock className="hidden h-3 w-20 sm:block" />
+                                        <div className="flex justify-end gap-2">
+                                            <SkeletonBlock className="h-[34px] w-32 rounded-lg" />
+                                            <SkeletonBlock className="h-[34px] w-[34px] rounded-lg" />
                                         </div>
-                                        <SkeletonBlock className="h-9 w-32 rounded-lg" />
-                                        <SkeletonBlock className="h-9 w-9 rounded-lg" />
-                                    </article>
+                                    </div>
                                 ))}
                             </div>
                         ) : fetchError ? (
-                            <div role="alert" className="rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-4 text-sm text-red-300">
+                            <div
+                                role="alert"
+                                className="m-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-4 text-sm text-rose-600"
+                            >
                                 {fetchError}
                             </div>
                         ) : (
-                            <div className="space-y-2.5">
-                                {filteredTopics.map((topic) => (
-                                    <div key={topic.id} className="space-y-2">
-                                        <article
-                                            className="group flex flex-wrap items-center gap-4 rounded-xl border border-white/[0.07] bg-[#141D29] px-4 py-3.5 transition-colors hover:border-[#B8954B]/40 hover:bg-[#192433] sm:flex-nowrap"
+                            <div className="divide-y divide-[#ECEEF4]">
+                                {filteredTopics.map((topic) => {
+                                    const isOpen = reschedulingTopicId === topic.id;
+
+                                    return (
+                                        <div
+                                            key={topic.id}
+                                            className={isOpen ? "bg-[#F6F7FE]" : ""}
                                         >
-                                            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400" />
-                                            <div className="min-w-0 flex-1">
-                                                <h3 className="truncate text-sm font-semibold text-[#E5E7EB] group-hover:text-white sm:text-[15px]">
-                                                    {topic.name}
-                                                </h3>
-                                                <div className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-[#8291A5]">
-                                                    <span className="rounded bg-emerald-400/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-emerald-400">
-                                                        REVIEWED
-                                                    </span>
-                                                    <span>Stored {formatMemoryDate(topic.created_at)}</span>
+                                            <article
+                                                className={`${ROW_GRID} min-h-[60px] py-3 transition-colors ${isOpen ? "" : "hover:bg-[#FAFAFD]"}`}
+                                            >
+                                                <div className="min-w-0">
+                                                    <h3
+                                                        title={topic.name}
+                                                        className="truncate text-sm font-medium text-[#1B1E2B] sm:text-[15px]"
+                                                    >
+                                                        {topic.name}
+                                                    </h3>
+                                                    <p className="mt-0.5 text-xs text-[#6B7185] sm:hidden">
+                                                        Stored {formatMemoryDate(topic.created_at)}
+                                                    </p>
                                                 </div>
-                                            </div>
-                                            <button
-                                                type="button"
-                                                aria-expanded={reschedulingTopicId === topic.id}
-                                                onClick={() => openReschedule(topic)}
-                                                className="inline-flex items-center gap-2 rounded-lg border border-[#344256] px-3 py-2 text-xs font-medium text-[#D6B66A] transition-colors hover:border-[#B8954B]/50 hover:bg-[#B8954B]/10"
-                                            >
-                                                <RotateCcw className="h-4 w-4" strokeWidth={1.8} />
-                                                {reschedulingTopicId === topic.id ? "Cancel" : "Return to review"}
-                                            </button>
-                                            <button
-                                                type="button"
-                                                aria-label={`Delete ${topic.name}`}
-                                                onClick={() => {
-                                                    setDeleteError(null);
-                                                    setActionMessage(null);
-                                                    setSelectedTopic(topic);
-                                                }}
-                                                className="rounded-lg p-2 text-[#8291A5] transition-colors hover:bg-red-400/10 hover:text-red-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
-                                            >
-                                                <Trash2 className="h-4 w-4" />
-                                            </button>
-                                        </article>
 
-                                        {reschedulingTopicId === topic.id && (
-                                            <div className="rounded-xl border border-[#344256] bg-[#111923] p-4 sm:p-5">
-                                                <ReviewSchedulePicker
-                                                    groupName={`review-interval-${topic.id}`}
-                                                    interval={reviewInterval}
-                                                    customDate={customReviewDate}
-                                                    dateError={dateError}
-                                                    onIntervalChange={(nextInterval) => {
-                                                        setReviewInterval(nextInterval);
-                                                        setDateError("");
-                                                    }}
-                                                    onCustomDateChange={(nextDate) => {
-                                                        setCustomReviewDate(nextDate);
-                                                        setDateError("");
-                                                    }}
-                                                />
+                                                <span className="hidden text-[13px] text-[#6B7185] sm:block">
+                                                    {formatMemoryDate(topic.created_at)}
+                                                </span>
 
-                                                <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                                                <div className="flex items-center justify-end gap-2">
                                                     <button
                                                         type="button"
-                                                        onClick={closeReschedule}
-                                                        disabled={movingTopicId === topic.id}
-                                                        className="rounded-md border border-[#374151] px-5 py-2.5 text-sm font-medium text-[#CBD5E1] transition-colors hover:bg-white/[0.05] disabled:opacity-50"
+                                                        aria-expanded={isOpen}
+                                                        onClick={() => openReschedule(topic)}
+                                                        className={`inline-flex h-[34px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-indigo-200 px-3 text-[13px] font-medium text-indigo-700 transition-colors hover:bg-indigo-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${isOpen ? "bg-indigo-50" : "bg-white"}`}
                                                     >
-                                                        Cancel
+                                                        <RotateCcw
+                                                            className="h-4 w-4"
+                                                            strokeWidth={1.8}
+                                                            aria-hidden="true"
+                                                        />
+                                                        {isOpen ? "Cancel" : "Return to review"}
                                                     </button>
                                                     <button
                                                         type="button"
-                                                        onClick={() => void handleReturnToReview(topic)}
-                                                        disabled={movingTopicId === topic.id}
-                                                        className="rounded-md bg-[#B8954B] px-5 py-2.5 text-sm font-semibold text-[#111827] transition-colors hover:bg-[#D6B66A] disabled:cursor-not-allowed disabled:opacity-50"
+                                                        aria-label={`Delete ${topic.name}`}
+                                                        onClick={() => {
+                                                            setDeleteError(null);
+                                                            setActionMessage(null);
+                                                            setSelectedTopic(topic);
+                                                        }}
+                                                        className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-lg border border-[#E1E4EC] bg-white text-rose-600 transition-colors hover:border-rose-200 hover:bg-rose-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
                                                     >
-                                                        {movingTopicId === topic.id
-                                                            ? "Scheduling..."
-                                                            : "Save and return"}
+                                                        <Trash2 className="h-4 w-4" aria-hidden="true" />
                                                     </button>
                                                 </div>
-                                            </div>
-                                        )}
-                                    </div>
-                                ))}
+                                            </article>
+
+                                            {isOpen && (
+                                                <div className="px-4 pb-5 pt-1">
+                                                    <ReviewSchedulePicker
+                                                        groupName={`review-interval-${topic.id}`}
+                                                        interval={reviewInterval}
+                                                        customDate={customReviewDate}
+                                                        dateError={dateError}
+                                                        onIntervalChange={(nextInterval) => {
+                                                            setReviewInterval(nextInterval);
+                                                            setDateError("");
+                                                        }}
+                                                        onCustomDateChange={(nextDate) => {
+                                                            setCustomReviewDate(nextDate);
+                                                            setDateError("");
+                                                        }}
+                                                    />
+
+                                                    <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                                                        <button
+                                                            type="button"
+                                                            onClick={closeReschedule}
+                                                            disabled={movingTopicId === topic.id}
+                                                            className="h-[38px] rounded-lg border border-[#D9DDE7] bg-white px-4 text-sm font-medium text-[#475569] transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
+                                                        >
+                                                            Cancel
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => void handleReturnToReview(topic)}
+                                                            disabled={movingTopicId === topic.id}
+                                                            className="h-[38px] rounded-lg bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                                        >
+                                                            {movingTopicId === topic.id
+                                                                ? "Scheduling..."
+                                                                : "Save and return"}
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })}
 
                                 {filteredTopics.length === 0 && (
-                                    <div className="rounded-xl border border-dashed border-[#293648] bg-white/[0.015] px-4 py-10 text-center">
-                                        <p className="text-sm font-medium text-[#CBD5E1]">
+                                    <div className="px-4 py-12 text-center">
+                                        <p className="text-sm font-medium text-[#1B1E2B]">
                                             {search ? "No matching topics found." : "No reviewed topics yet."}
                                         </p>
-                                        <p className="mt-1 text-xs text-[#64748B]">
+                                        <p className="mt-1 text-xs text-[#6B7185]">
                                             {search
                                                 ? "Try a different search."
                                                 : "Completed reviews will appear here."}
@@ -437,32 +403,32 @@ export default function LongTermMemoryPage() {
                                 )}
                             </div>
                         )}
-                    </main>
+                    </div>
                 </div>
             </div>
 
             {selectedTopic && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/70 px-4 py-6 backdrop-blur-sm">
+                <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-900/40 px-4 py-6 backdrop-blur-sm">
                     <section
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="delete-memory-title"
                         aria-describedby="delete-memory-description"
-                        className="w-full max-w-md rounded-2xl border border-[#344256] bg-[#17212D] p-6 shadow-2xl shadow-black/50"
+                        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl shadow-slate-900/20"
                     >
-                        <h2 id="delete-memory-title" className="text-lg font-semibold text-white">
+                        <h2 id="delete-memory-title" className="text-lg font-semibold text-slate-900">
                             Delete topic?
                         </h2>
-                        <p id="delete-memory-description" className="mt-2 text-sm leading-relaxed text-[#A7B4C7]">
+                        <p id="delete-memory-description" className="mt-2 text-sm leading-relaxed text-slate-600">
                             This permanently removes the topic from your memory library.
                         </p>
-                        <div className="mt-4 rounded-xl border border-[#344256] bg-[#111923] px-4 py-3">
-                            <p className="break-words text-sm font-semibold text-[#E5E7EB]">
+                        <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+                            <p className="break-words text-sm font-semibold text-slate-800">
                                 {selectedTopic.name}
                             </p>
                         </div>
                         {deleteError && (
-                            <div role="alert" className="mt-4 rounded-lg border border-red-400/20 bg-red-400/10 px-3 py-2.5 text-sm text-red-300">
+                            <div role="alert" className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-600">
                                 {deleteError}
                             </div>
                         )}
@@ -471,7 +437,7 @@ export default function LongTermMemoryPage() {
                                 type="button"
                                 onClick={closeDeleteDialog}
                                 disabled={isDeleting}
-                                className="rounded-xl border border-[#344256] px-5 py-2.5 text-sm font-medium text-[#CBD5E1] transition-colors hover:bg-white/[0.05] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                                className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 Cancel
                             </button>
@@ -479,7 +445,7 @@ export default function LongTermMemoryPage() {
                                 type="button"
                                 onClick={handleDelete}
                                 disabled={isDeleting}
-                                className="rounded-xl border border-red-400/30 bg-red-500/15 px-5 py-2.5 text-sm font-semibold text-red-300 transition-colors hover:bg-red-500/25 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="rounded-xl bg-rose-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-rose-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {isDeleting ? "Deleting..." : "Delete"}
                             </button>
@@ -491,18 +457,17 @@ export default function LongTermMemoryPage() {
             {actionMessage && (
                 <div
                     role="status"
-                    className={`fixed bottom-5 right-5 z-[110] flex max-w-[calc(100vw-2.5rem)] items-center gap-3 rounded-xl border px-4 py-3 shadow-xl ${
-                        actionMessage.type === "success"
-                            ? "border-emerald-400/20 bg-[#14271F] text-emerald-300"
-                            : "border-red-400/20 bg-[#2A191B] text-red-300"
-                    }`}
+                    className={`fixed bottom-5 right-5 z-[110] flex max-w-[calc(100vw-2.5rem)] items-center gap-3 rounded-xl border bg-white px-4 py-3 shadow-xl shadow-slate-900/10 ${actionMessage.type === "success"
+                            ? "border-emerald-200 text-emerald-700"
+                            : "border-rose-200 text-rose-600"
+                        }`}
                 >
-                    <p className="text-sm">{actionMessage.text}</p>
+                    <p className="text-sm font-medium">{actionMessage.text}</p>
                     <button
                         type="button"
                         aria-label="Dismiss notification"
                         onClick={() => setActionMessage(null)}
-                        className="rounded p-1 opacity-70 hover:bg-white/10 hover:opacity-100"
+                        className="rounded p-1 opacity-60 hover:bg-slate-100 hover:opacity-100"
                     >
                         ×
                     </button>
