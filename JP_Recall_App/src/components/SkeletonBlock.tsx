@@ -8,7 +8,7 @@ export default function SkeletonBlock({
     return (
         <span
             aria-hidden="true"
-            className={`block animate-pulse rounded-md bg-[#263344] motion-reduce:animate-none ${className}`}
+            className={`block animate-pulse rounded-md bg-blue-100 motion-reduce:animate-none ${className}`}
         />
     );
 }

@@ -87,11 +87,11 @@ export default function AuthCallback() {
     }, [navigate]);
 
     return (
-        <main className="flex min-h-screen items-center justify-center bg-[#111827] px-4 py-12 text-[#F3F4F6]">
+        <main className="flex min-h-screen items-center justify-center bg-[#F6F7FC] px-4 py-12 text-[#14161F]">
             <section
                 role={error ? "alert" : "status"}
                 aria-live={error ? "assertive" : "polite"}
-                className="w-full max-w-md rounded-2xl border border-[#293648] bg-[#141D29] p-6 text-center shadow-xl shadow-black/20 sm:p-8"
+                className="w-full max-w-md rounded-2xl border border-[#E1E4EC] bg-white p-6 text-center shadow-xl shadow-slate-900/10 sm:p-8"
             >
                 {error ? (
                     <>
@@ -114,12 +114,12 @@ export default function AuthCallback() {
                         <h1 className="mt-5 text-xl font-semibold tracking-tight">
                             Authentication unsuccessful
                         </h1>
-                        <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                        <p className="mt-2 text-sm leading-relaxed text-[#6B7185]">
                             {error}
                         </p>
                         <Link
                             to="/login"
-                            className="mt-6 inline-flex rounded-lg bg-[#B8954B] px-5 py-2.5 text-sm font-semibold text-[#111827] transition-colors hover:bg-[#D6B66A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B66A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141D29]"
+                            className="mt-6 inline-flex rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
                         >
                             Return to login
                         </Link>
@@ -128,12 +128,12 @@ export default function AuthCallback() {
                     <>
                         <div
                             aria-hidden="true"
-                            className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-[#344256] border-t-[#D6B66A] motion-reduce:animate-none"
+                            className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-blue-100 border-t-blue-600 motion-reduce:animate-none"
                         />
                         <h1 className="mt-5 text-xl font-semibold tracking-tight">
                             Completing authentication
                         </h1>
-                        <p className="mt-2 text-sm text-[#94A3B8]">
+                        <p className="mt-2 text-sm text-[#6B7185]">
                             Please wait while we verify your account.
                         </p>
                     </>

@@ -134,7 +134,7 @@ export default function ProfilePage() {
                         <div className="divide-y divide-[#ECEEF4] rounded-xl border border-[#E1E4EC] bg-white shadow-sm">
                             <div className="flex items-center gap-3.5 px-5 py-4">
                                 {isLoading ? (
-                                    <div className="h-11 w-11 shrink-0 animate-pulse rounded-full bg-slate-200" />
+                                    <div className="h-11 w-11 shrink-0 animate-pulse rounded-full bg-blue-100" />
                                 ) : (
                                     <ProfileAvatar
                                         avatarUrl={avatarUrl}
@@ -195,7 +195,7 @@ export default function ProfilePage() {
                                         setShowLogoutConfirmation(true);
                                     }}
                                     disabled={isLoading}
-                                    className="inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[9px] bg-[#14161F] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#2B2F40] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[9px] bg-[#14161F] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#2B2F40] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     <svg
                                         className="h-4 w-4"
@@ -304,7 +304,7 @@ export default function ProfilePage() {
                                 type="button"
                                 onClick={handleLogout}
                                 disabled={isLoggingOut}
-                                className="rounded-xl bg-[#14161F] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#2B2F40] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="rounded-xl bg-[#14161F] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#2B2F40] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {isLoggingOut ? "Logging out..." : "Log out"}
                             </button>

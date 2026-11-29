@@ -94,7 +94,7 @@ function ActionMenu({
                 aria-haspopup="true"
                 onMouseEnter={updateMenuPosition}
                 onFocus={updateMenuPosition}
-                className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
                 <svg
                     className="h-5 w-5"
@@ -215,8 +215,8 @@ export default function DynamicBox({
         }
     > = {
         today: {
-            indicator: "bg-indigo-500",
-            statusText: "text-indigo-600",
+            indicator: "bg-blue-500",
+            statusText: "text-blue-600",
         },
         past: {
             indicator: "bg-rose-500",

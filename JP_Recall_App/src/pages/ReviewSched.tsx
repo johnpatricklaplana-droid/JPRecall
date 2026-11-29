@@ -16,22 +16,22 @@ type ActionMessage = {
 const PREVIEW_COUNT = 7;
 
 const COLORS = {
-    today: "#6366F1",
+    today: "#2563EB",
     overdue: "#F4687C",
     upcoming: "#4CC38A",
 };
 
-type StatTone = "indigo" | "green" | "rose";
+type StatTone = "blue" | "green" | "rose";
 
 const TONES: Record<
     StatTone,
     { card: string; icon: string; stroke: string; fill: string; line: string; area: string }
 > = {
-    indigo: {
-        card: "from-[#EEF0FF] via-[#F5F6FF] to-white",
-        icon: "bg-indigo-100/80 text-indigo-600",
-        stroke: "#818CF8",
-        fill: "#818CF8",
+    blue: {
+        card: "from-[#EFF6FF] via-[#F5F8FF] to-white",
+        icon: "bg-blue-100/80 text-blue-600",
+        stroke: "#60A5FA",
+        fill: "#60A5FA",
         line: "M0 50 C18 46 28 34 48 40 S82 54 102 36 S146 12 166 26 S190 18 200 8",
         area: "M0 50 C18 46 28 34 48 40 S82 54 102 36 S146 12 166 26 S190 18 200 8 L200 64 L0 64 Z",
     },
@@ -68,7 +68,7 @@ function StatCard({ id, label, value, tone, icon, isLoading, hasError }: Readonl
 
     return (
         <div
-            className={`relative min-h-[172px] overflow-hidden rounded-2xl border border-white bg-gradient-to-b p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_28px_-16px_rgba(79,70,229,0.25)] sm:p-5 ${t.card}`}
+            className={`relative min-h-[172px] overflow-hidden rounded-2xl border border-white bg-gradient-to-b p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_28px_-16px_rgba(37,99,235,0.25)] sm:p-5 ${t.card}`}
         >
             <div className="relative z-10">
                 <div className={`flex h-9 w-9 items-center justify-center rounded-lg ${t.icon}`}>
@@ -406,8 +406,8 @@ export default function ReviewSchedulePage() {
                 >
                     <defs>
                         <linearGradient id="bg-swoosh" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stopColor="#C7CCFF" stopOpacity="0.55" />
-                            <stop offset="100%" stopColor="#E9EBFF" stopOpacity="0.15" />
+                            <stop offset="0%" stopColor="#BFDBFE" stopOpacity="0.55" />
+                            <stop offset="100%" stopColor="#EFF6FF" stopOpacity="0.15" />
                         </linearGradient>
                     </defs>
                     <path
@@ -416,7 +416,7 @@ export default function ReviewSchedulePage() {
                     />
                     <path
                         d="M760 0V190C690 230 600 140 500 110C420 86 340 100 290 0H760Z"
-                        fill="#C7CCFF"
+                        fill="#BFDBFE"
                         fillOpacity="0.18"
                     />
                 </svg>
@@ -425,7 +425,7 @@ export default function ReviewSchedulePage() {
                     {/* Header */}
                     <header className="flex flex-wrap items-start justify-between gap-4">
                         <div>
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-indigo-500">
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-500">
                                 Welcome back
                             </p>
 
@@ -442,7 +442,7 @@ export default function ReviewSchedulePage() {
                             <button
                                 type="button"
                                 aria-label="Search"
-                                className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-sm transition-colors hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                                className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-sm transition-colors hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                             >
                                 <Search className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
                             </button>
@@ -450,7 +450,7 @@ export default function ReviewSchedulePage() {
                             <button
                                 type="button"
                                 onClick={() => setIsLogStudyOpen(true)}
-                                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(79,70,229,0.7)] transition-colors hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F7FC]"
+                                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(37,99,235,0.7)] transition-colors hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F7FC]"
                             >
                                 <Plus className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
                                 Log study
@@ -466,7 +466,7 @@ export default function ReviewSchedulePage() {
                                     id="total"
                                     label="Total topics"
                                     value={reviews.length}
-                                    tone="indigo"
+                                    tone="blue"
                                     isLoading={isLoading}
                                     hasError={!!fetchError}
                                     icon={
@@ -507,7 +507,7 @@ export default function ReviewSchedulePage() {
                             </div>
 
                             {/* Schedule breakdown */}
-                            <section className="rounded-2xl border border-white bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_28px_-16px_rgba(79,70,229,0.18)] sm:p-6">
+                            <section className="rounded-2xl border border-white bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_28px_-16px_rgba(37,99,235,0.18)] sm:p-6">
                                 <div className="flex items-center justify-between gap-3">
                                     <h2 className="text-base font-bold text-slate-900">
                                         Schedule Breakdown
@@ -556,7 +556,7 @@ export default function ReviewSchedulePage() {
                         </div>
 
                         {/* Right column: review schedule */}
-                        <section className="min-w-0 rounded-2xl border border-white bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_28px_-16px_rgba(79,70,229,0.18)] sm:p-6">
+                        <section className="min-w-0 rounded-2xl border border-white bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_28px_-16px_rgba(37,99,235,0.18)] sm:p-6">
                             <div className="flex items-center justify-between gap-3">
                                 <h2 className="text-lg font-bold tracking-tight text-slate-900">
                                     Review Schedule
@@ -568,7 +568,7 @@ export default function ReviewSchedulePage() {
                                         <button
                                             type="button"
                                             onClick={() => setShowAll(current => !current)}
-                                            className="inline-flex items-center gap-1 rounded-md text-xs font-semibold text-indigo-600 transition-colors hover:text-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                                            className="inline-flex items-center gap-1 rounded-md text-xs font-semibold text-blue-600 transition-colors hover:text-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                                         >
                                             {showAll ? "Show less" : "View all"}
                                             {!showAll && (

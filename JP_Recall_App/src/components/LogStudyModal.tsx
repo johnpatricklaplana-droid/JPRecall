@@ -189,7 +189,7 @@ export default function LogStudyModal({
                         aria-label="Close log study dialog"
                         onClick={requestClose}
                         disabled={isSaving}
-                        className="shrink-0 rounded-lg p-1.5 text-[#8A90A2] transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="shrink-0 rounded-lg p-1.5 text-[#8A90A2] transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <svg
                             aria-hidden="true"
@@ -240,7 +240,7 @@ export default function LogStudyModal({
                                 }
                                 className={`mt-2 h-11 w-full rounded-[10px] border bg-white px-3.5 text-sm text-[#14161F] placeholder:text-[#9AA0B2] focus:outline-none focus:ring-[3px] ${topicError
                                         ? "border-rose-400 focus:border-rose-400 focus:ring-rose-400/20"
-                                        : "border-[#D9DDE7] focus:border-indigo-600 focus:ring-indigo-600/15"
+                                        : "border-[#D9DDE7] focus:border-blue-600 focus:ring-blue-600/15"
                                     }`}
                             />
                             {topicError && (
@@ -328,14 +328,14 @@ export default function LogStudyModal({
                             type="button"
                             onClick={requestClose}
                             disabled={isSaving}
-                            className="h-[38px] rounded-[9px] border border-[#D9DDE7] bg-white px-4 text-sm font-medium text-[#475569] transition-colors hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="h-[38px] rounded-[9px] border border-[#D9DDE7] bg-white px-4 text-sm font-medium text-[#475569] transition-colors hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             Close
                         </button>
                         <button
                             type="submit"
                             disabled={isSaving}
-                            className="h-[38px] rounded-[9px] bg-indigo-600 px-[18px] text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="h-[38px] rounded-[9px] bg-blue-600 px-[18px] text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                         >
                             {isSaving ? "Saving..." : "Save topic"}
                         </button>

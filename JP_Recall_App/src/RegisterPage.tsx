@@ -6,7 +6,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const inputBase =
     "mt-2 w-full rounded-md border bg-white px-4 py-3 text-base text-[#14161F] placeholder:text-[#9AA0B2] focus:outline-none focus:ring-1";
-const inputOk = "border-[#D9DDE7] focus:border-indigo-600 focus:ring-indigo-600";
+const inputOk = "border-[#D9DDE7] focus:border-blue-600 focus:ring-blue-600";
 const inputBad = "border-rose-400 focus:border-rose-400 focus:ring-rose-400";
 
 export default function RegisterPage() {
@@ -79,7 +79,7 @@ export default function RegisterPage() {
         <div className="flex min-h-screen flex-col items-center justify-center bg-[#F6F7FC] px-4 py-12 text-[#14161F]">
             {/* Brand */}
             <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-md bg-indigo-600 text-sm font-semibold tracking-tight text-white shadow-sm shadow-indigo-600/30">
+                <span className="flex h-9 w-9 items-center justify-center rounded-md bg-blue-600 text-sm font-semibold tracking-tight text-white shadow-sm shadow-blue-600/30">
                     JP
                 </span>
                 <span className="text-lg font-semibold tracking-tight">JPRecall</span>
@@ -95,7 +95,7 @@ export default function RegisterPage() {
                 <button
                     type="button"
                     onClick={handleGoogle}
-                    className="mt-6 flex w-full items-center justify-center gap-3 rounded-md border border-[#D9DDE7] bg-white px-4 py-3 text-sm font-medium text-[#14161F] transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    className="mt-6 flex w-full items-center justify-center gap-3 rounded-md border border-[#D9DDE7] bg-white px-4 py-3 text-sm font-medium text-[#14161F] transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 >
                     <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
                         <path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.3c1.9-1.8 2.9-4.4 2.9-7.4Z" />
@@ -166,7 +166,7 @@ export default function RegisterPage() {
                                 type="button"
                                 onClick={() => setShowPassword((v) => !v)}
                                 aria-label={showPassword ? "Hide password" : "Show password"}
-                                className="absolute right-2 top-1/2 mt-1 -translate-y-1/2 rounded px-2 py-1 text-xs font-medium text-[#6B7185] hover:text-[#14161F] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                                className="absolute right-2 top-1/2 mt-1 -translate-y-1/2 rounded px-2 py-1 text-xs font-medium text-[#6B7185] hover:text-[#14161F] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                             >
                                 {showPassword ? "Hide" : "Show"}
                             </button>
@@ -184,7 +184,7 @@ export default function RegisterPage() {
 
                     <button
                         type="submit"
-                        className="w-full rounded-md bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+                        className="w-full rounded-md bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
                     >
                         Create account
                     </button>
@@ -225,7 +225,7 @@ export default function RegisterPage() {
                 Already have an account?{" "}
                 <Link
                     to="/login"
-                    className="font-medium text-indigo-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    className="font-medium text-blue-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 >
                     Log in
                 </Link>

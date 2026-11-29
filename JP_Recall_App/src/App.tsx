@@ -23,8 +23,12 @@ function Layout() {
 
 function FullPageStatus({ text }: Readonly<{ text: string }>) {
     return (
-        <div className="flex min-h-screen items-center justify-center bg-[#111827] text-sm text-[#9CA3AF]">
-            {text}
+        <div className="flex min-h-screen items-center justify-center gap-3 bg-[#F6F7FC] text-sm font-medium text-blue-600">
+            <span
+                aria-hidden="true"
+                className="h-5 w-5 animate-spin rounded-full border-2 border-blue-100 border-t-blue-600 motion-reduce:animate-none"
+            />
+            <span>{text}</span>
         </div>
     );
 }

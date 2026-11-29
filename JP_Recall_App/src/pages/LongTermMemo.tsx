@@ -224,7 +224,7 @@ export default function LongTermMemoryPage() {
                     </header>
 
                     {/* Search + count */}
-                    <div className="mt-6 flex h-[46px] items-center gap-3 rounded-xl border border-[#D9DDE7] bg-white px-4 shadow-sm transition-colors focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20">
+                    <div className="mt-6 flex h-[46px] items-center gap-3 rounded-xl border border-[#D9DDE7] bg-white px-4 shadow-sm transition-colors focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20">
                         <Search
                             size={18}
                             className="shrink-0 text-[#8A90A2]"
@@ -322,7 +322,7 @@ export default function LongTermMemoryPage() {
                                                         type="button"
                                                         aria-expanded={isOpen}
                                                         onClick={() => openReschedule(topic)}
-                                                        className={`inline-flex h-[34px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-indigo-200 px-3 text-[13px] font-medium text-indigo-700 transition-colors hover:bg-indigo-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${isOpen ? "bg-indigo-50" : "bg-white"}`}
+                                                        className={`inline-flex h-[34px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-blue-200 px-3 text-[13px] font-medium text-blue-700 transition-colors hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${isOpen ? "bg-blue-50" : "bg-white"}`}
                                                     >
                                                         <RotateCcw
                                                             className="h-4 w-4"
@@ -376,7 +376,7 @@ export default function LongTermMemoryPage() {
                                                             type="button"
                                                             onClick={() => void handleReturnToReview(topic)}
                                                             disabled={movingTopicId === topic.id}
-                                                            className="h-[38px] rounded-lg bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                                            className="h-[38px] rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                                                         >
                                                             {movingTopicId === topic.id
                                                                 ? "Scheduling..."
