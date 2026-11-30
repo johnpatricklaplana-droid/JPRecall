@@ -25,10 +25,9 @@ type StatTone = "blue" | "green" | "rose";
 
 const TONES: Record<
     StatTone,
-    { card: string; icon: string; stroke: string; fill: string; line: string; area: string }
+    { icon: string; stroke: string; fill: string; line: string; area: string }
 > = {
     blue: {
-        card: "from-[#EFF6FF] via-[#F5F8FF] to-white",
         icon: "bg-blue-100/80 text-blue-600",
         stroke: "#60A5FA",
         fill: "#60A5FA",
@@ -36,7 +35,6 @@ const TONES: Record<
         area: "M0 50 C18 46 28 34 48 40 S82 54 102 36 S146 12 166 26 S190 18 200 8 L200 64 L0 64 Z",
     },
     green: {
-        card: "from-[#E9F9F1] via-[#F3FCF8] to-white",
         icon: "bg-emerald-100/80 text-emerald-600",
         stroke: "#4CC38A",
         fill: "#4CC38A",
@@ -44,7 +42,6 @@ const TONES: Record<
         area: "M0 52 C20 50 32 42 54 44 S92 34 112 40 S150 22 170 30 S192 20 200 14 L200 64 L0 64 Z",
     },
     rose: {
-        card: "from-[#FFEFF1] via-[#FFF6F7] to-white",
         icon: "bg-rose-100/80 text-rose-500",
         stroke: "#F4687C",
         fill: "#F4687C",
@@ -68,7 +65,8 @@ function StatCard({ id, label, value, tone, icon, isLoading, hasError }: Readonl
 
     return (
         <div
-            className={`relative min-h-[172px] overflow-hidden rounded-2xl border border-white bg-gradient-to-b p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_28px_-16px_rgba(37,99,235,0.25)] sm:p-5 ${t.card}`}
+            data-tone={tone}
+            className="theme-stat-card relative min-h-[172px] overflow-hidden rounded-2xl border p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_28px_-16px_rgba(37,99,235,0.25)] sm:p-5"
         >
             <div className="relative z-10">
                 <div className={`flex h-9 w-9 items-center justify-center rounded-lg ${t.icon}`}>
@@ -155,7 +153,7 @@ function BreakdownDonut({
                     cy="70"
                     r={radius}
                     fill="none"
-                    stroke="#EEF0F6"
+                    stroke="var(--chart-track)"
                     strokeWidth="22"
                 />
                 {arcs.map(arc => (
@@ -396,7 +394,7 @@ export default function ReviewSchedulePage() {
 
     return (
         <>
-            <div className="relative min-h-screen overflow-hidden bg-[#F6F7FC] font-sans">
+            <div className="relative min-h-screen overflow-x-clip bg-[#F6F7FC] font-sans">
                 {/* Decorative background swoosh */}
                 <svg
                     aria-hidden="true"
@@ -406,8 +404,8 @@ export default function ReviewSchedulePage() {
                 >
                     <defs>
                         <linearGradient id="bg-swoosh" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stopColor="#BFDBFE" stopOpacity="0.55" />
-                            <stop offset="100%" stopColor="#EFF6FF" stopOpacity="0.15" />
+                            <stop offset="0%" stopColor="var(--ambient-start)" stopOpacity="0.55" />
+                            <stop offset="100%" stopColor="var(--ambient-end)" stopOpacity="0.15" />
                         </linearGradient>
                     </defs>
                     <path
@@ -416,27 +414,14 @@ export default function ReviewSchedulePage() {
                     />
                     <path
                         d="M760 0V190C690 230 600 140 500 110C420 86 340 100 290 0H760Z"
-                        fill="#BFDBFE"
+                        fill="var(--ambient-fill)"
                         fillOpacity="0.18"
                     />
                 </svg>
 
-                <div className="relative mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+                <div className="relative mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
                     {/* Header */}
-                    <header className="flex flex-wrap items-start justify-between gap-4">
-                        <div>
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-500">
-                                Welcome back
-                            </p>
-
-                            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-[40px] sm:leading-[1.1]">
-                                Review Overview
-                            </h1>
-
-                            <p className="mt-2 text-sm text-slate-500 sm:text-[15px]">
-                                Keep your knowledge fresh, one review at a time.
-                            </p>
-                        </div>
+                    <header className="flex justify-end gap-4">
 
                         <div className="flex items-center gap-3">
                             <button
@@ -460,7 +445,7 @@ export default function ReviewSchedulePage() {
 
                     <div className="mt-8 grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
                         {/* Left column: stats + breakdown */}
-                        <div className="min-w-0 space-y-5">
+                        <div className="min-w-0 sticky top-8 space-y-5">
                             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                                 <StatCard
                                     id="total"
@@ -498,7 +483,7 @@ export default function ReviewSchedulePage() {
                                     isLoading={isLoading}
                                     hasError={!!fetchError}
                                     icon={
-                                        <svg className="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                        <svg className="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                             <circle cx="12" cy="13" r="7" />
                                             <path d="M12 10v3l2 1.5M5 3 2 6M19 3l3 3" />
                                         </svg>

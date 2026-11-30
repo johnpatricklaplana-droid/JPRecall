@@ -15,7 +15,6 @@ const base =
 const active = `${base} bg-blue-50 font-semibold text-blue-600`;
 const idle = `${base} font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-900`;
 const icon = "h-[18px] w-[18px] shrink-0";
-const label = "px-3 pb-2 text-xs font-semibold text-slate-400";
 
 export default function Sidebar() {
     const [open, setOpen] = useState(false);
@@ -169,36 +168,6 @@ export default function Sidebar() {
                         </li>
                     </ul>
 
-                    <p className={`${label} pt-7`}>Progress</p>
-                    <ul className="space-y-1">
-                        <li>
-                            <NavLink
-                                to="/review-history"
-                                end
-                                onClick={() => setOpen(false)}
-                                className={({ isActive }) => isActive ? active : idle}
-                            >
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={icon}>
-                                    <circle cx="12" cy="12" r="9" />
-                                    <path d="M12 7v5l3 2" />
-                                </svg>
-                                <span>Review History</span>
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink
-                                to="/statistics"
-                                end
-                                onClick={() => setOpen(false)}
-                                className={({ isActive }) => isActive ? active : idle}
-                            >
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={icon}>
-                                    <path d="M5 20v-9M12 20V5M19 20v-6" />
-                                </svg>
-                                <span>Statistics</span>
-                            </NavLink>
-                        </li>
-                    </ul>
                 </nav>
 
                 {/* Bottom */}

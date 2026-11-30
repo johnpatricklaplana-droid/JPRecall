@@ -8,13 +8,14 @@ import AuthCallback from "./AuthCallback";
 import LongTermMemoryPage from "./pages/LongTermMemo";
 import LoginPage from "./LoginPage";
 import ProfilePage from "./ProfilePage";
+import { ThemeProvider } from "./contexts/ThemeContext";
 
 function Layout() {
     return (
         <div>
             <Sidebar />
 
-            <main className="md:pl-64 bg-[#111827] min-h-screen">
+            <main className="min-h-screen bg-[#F6F7FC] md:pl-64">
                 <Outlet />
             </main>
         </div>
@@ -102,26 +103,26 @@ function ProtectedRoute({ children }: Readonly<{ children: ReactNode }>) {
 
 export default function App() {
     return (
-        <BrowserRouter>
-            <Routes>
-                {/* No sidebar */}
-                <Route path="/login" element={<LoginPage />} />
-                <Route path="/register" element={<RegisterPage />} />
-                <Route path="/auth-callback" element={<AuthCallback />} />
-                <Route path="/" element={<RootDestination />} />
+        <ThemeProvider>
+            <BrowserRouter>
+                <Routes>
+                    {/* No sidebar */}
+                    <Route path="/login" element={<LoginPage />} />
+                    <Route path="/register" element={<RegisterPage />} />
+                    <Route path="/auth-callback" element={<AuthCallback />} />
+                    <Route path="/" element={<RootDestination />} />
 
-                {/* With sidebar */}
-                <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
-                    <Route path="/long-term-memory" element={<LongTermMemoryPage />} />
-                    <Route path="/review" element={<ReviewSchedulePage />} />
-                    <Route path="/my-topics" element={<div className="p-8 text-white">My Topics</div>} />
-                    <Route path="/review-history" element={<div className="p-8 text-white">Review History</div>} />
-                    <Route path="/statistics" element={<div className="p-8 text-white">Statistics</div>} />
-                    <Route path="/settings" element={<div className="p-8 text-white">Settings</div>} />
-                    <Route path="/profile" element={<ProfilePage />} />
-                </Route>
-                <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-        </BrowserRouter>
+                    {/* With sidebar */}
+                    <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+                        <Route path="/long-term-memory" element={<LongTermMemoryPage />} />
+                        <Route path="/review" element={<ReviewSchedulePage />} />
+                        <Route path="/my-topics" element={<div className="p-8 text-slate-900">My Topics</div>} />
+                        <Route path="/settings" element={<div className="p-8 text-slate-900">Settings</div>} />
+                        <Route path="/profile" element={<ProfilePage />} />
+                    </Route>
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+            </BrowserRouter>
+        </ThemeProvider>
     );
 }

@@ -30,7 +30,7 @@ export default function ProfileAvatar({
                 aria-hidden={decorative || undefined}
                 onError={() => setImageFailed(true)}
                 referrerPolicy="no-referrer"
-                className={`${sizeClass} shrink-0 rounded-full border border-[#B8954B]/30 object-cover`}
+                className={`${sizeClass} shrink-0 rounded-full border border-slate-200 object-cover`}
             />
         );
     }
@@ -40,7 +40,7 @@ export default function ProfileAvatar({
             role={decorative ? undefined : "img"}
             aria-label={decorative ? undefined : `${label} profile`}
             aria-hidden={decorative || undefined}
-            className={`${sizeClass} flex shrink-0 items-center justify-center rounded-full border border-[#344256] bg-[#182330] text-[#94A3B8]`}
+            className={`${sizeClass} flex shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-slate-500`}
         >
             <svg
                 className="h-1/2 w-1/2"
