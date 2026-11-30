@@ -45,6 +45,13 @@ export const formatDate = (
     return date ? date.toLocaleDateString("en-US", options) : "Pick a date";
 };
 
+export const formatMemoryDate = (value: string): string =>
+    formatDate(value, {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+    });
+
 export const getMinimumReviewDate = (): string => addDays(1);
 
 export const resolveReviewDate = (

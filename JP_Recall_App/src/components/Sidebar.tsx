@@ -2,13 +2,8 @@ import { Brain, ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import ProfileAvatar from "./ProfileAvatar";
+import { getProfileDetails, type ProfileDetails } from "../helpers/profileHelper";
 import { supabase } from "../lib/supbase";
-
-type SidebarProfile = {
-    avatarUrl: string;
-    displayName: string;
-    email: string;
-};
 
 const base =
     "flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500";
@@ -18,7 +13,7 @@ const icon = "h-[18px] w-[18px] shrink-0";
 
 export default function Sidebar() {
     const [open, setOpen] = useState(false);
-    const [profile, setProfile] = useState<SidebarProfile>({
+    const [profile, setProfile] = useState<ProfileDetails>({
         avatarUrl: "",
         displayName: "",
         email: "",
@@ -40,30 +35,7 @@ export default function Sidebar() {
             const user = data.user;
             if (!user) return;
 
-            const metadata = user.user_metadata ?? {};
-            const identityMetadata = user.identities?.find(
-                (identity) => identity.identity_data
-            )?.identity_data ?? {};
-            const firstString = (...values: unknown[]) =>
-                values.find((value): value is string =>
-                    typeof value === "string" && value.trim().length > 0
-                ) ?? "";
-
-            setProfile({
-                avatarUrl: firstString(
-                    metadata.avatar_url,
-                    metadata.picture,
-                    identityMetadata.avatar_url,
-                    identityMetadata.picture
-                ),
-                displayName: firstString(
-                    metadata.full_name,
-                    metadata.name,
-                    identityMetadata.full_name,
-                    identityMetadata.name
-                ),
-                email: user.email ?? "",
-            });
+            setProfile(getProfileDetails(user));
         };
 
         void loadProfile();

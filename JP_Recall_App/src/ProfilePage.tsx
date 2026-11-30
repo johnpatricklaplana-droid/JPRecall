@@ -1,46 +1,13 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import LogoutConfirmationDialog from "./components/profile/LogoutConfirmationDialog";
 import ProfileAvatar from "./components/ProfileAvatar";
+import SettingsSection from "./components/profile/SettingsSection";
+import ThemePreferencePicker from "./components/profile/ThemePreferencePicker";
 import { useTheme } from "./contexts/ThemeContext";
+import { getProfileDetails } from "./helpers/profileHelper";
 import { supabase } from "./lib/supbase";
 import { logout } from "./services/auth";
-
-const THEME_OPTIONS = [
-    { value: "light", label: "Light", description: "Always light", Icon: Sun },
-    { value: "dark", label: "Dark", description: "Always dark", Icon: Moon },
-    { value: "system", label: "System", description: "Follow your device", Icon: Monitor },
-] as const;
-
-type SettingsSectionProps = {
-    title: string;
-    description: string;
-    danger?: boolean;
-    children: ReactNode;
-};
-
-function SettingsSection({
-    title,
-    description,
-    danger = false,
-    children,
-}: Readonly<SettingsSectionProps>) {
-    return (
-        <section className="grid grid-cols-1 gap-4 border-t border-[#E5E7EE] py-7 last:border-b md:grid-cols-[220px_minmax(0,1fr)] md:gap-10">
-            <div>
-                <h2
-                    className={`text-sm font-semibold ${danger ? "text-[#A32D2D]" : "text-[#14161F]"}`}
-                >
-                    {title}
-                </h2>
-                <p className="mt-1 text-[13px] leading-relaxed text-[#6B7185]">
-                    {description}
-                </p>
-            </div>
-            <div className="min-w-0">{children}</div>
-        </section>
-    );
-}
 
 export default function ProfilePage() {
     const navigate = useNavigate();
@@ -65,29 +32,10 @@ export default function ProfilePage() {
                 console.error("Failed to load profile:", sessionError);
                 setError("Unable to load your profile.");
             } else {
-                const user = data.user;
-                const metadata = user?.user_metadata ?? {};
-                const identityMetadata = user?.identities?.find(
-                    (identity) => identity.identity_data
-                )?.identity_data ?? {};
-                const firstString = (...values: unknown[]) =>
-                    values.find((value): value is string =>
-                        typeof value === "string" && value.trim().length > 0
-                    ) ?? "";
-
-                setEmail(user?.email ?? "");
-                setAvatarUrl(firstString(
-                    metadata.avatar_url,
-                    metadata.picture,
-                    identityMetadata.avatar_url,
-                    identityMetadata.picture
-                ));
-                setDisplayName(firstString(
-                    metadata.full_name,
-                    metadata.name,
-                    identityMetadata.full_name,
-                    identityMetadata.name
-                ));
+                const profile = getProfileDetails(data.user);
+                setEmail(profile.email);
+                setAvatarUrl(profile.avatarUrl);
+                setDisplayName(profile.displayName);
             }
 
             setIsLoading(false);
@@ -190,58 +138,10 @@ export default function ProfilePage() {
                         title="Appearance"
                         description="Choose a look that feels right, or follow your device."
                     >
-                        <div className="rounded-xl border border-[#E1E4EC] bg-white shadow-sm">
-                            <div className="px-5 pt-4">
-                                <h3 className="text-sm font-semibold text-[#14161F]">
-                                    Color theme
-                                </h3>
-                                <p className="mt-1 text-[13px] text-[#6B7185]">
-                                    Your choice is saved on this device.
-                                </p>
-                            </div>
-
-                            <div
-                                role="group"
-                                aria-label="Color theme"
-                                className="grid gap-2 p-4 sm:grid-cols-3"
-                            >
-                                {THEME_OPTIONS.map(({ value, label, description, Icon }) => {
-                                    const isSelected = preference === value;
-
-                                    return (
-                                        <button
-                                            key={value}
-                                            type="button"
-                                            aria-pressed={isSelected}
-                                            onClick={() => setPreference(value)}
-                                            className={`flex min-h-[76px] items-center gap-3 rounded-lg border px-3 py-3 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:flex-col sm:items-start ${
-                                                isSelected
-                                                    ? "border-blue-200 bg-blue-50 shadow-sm"
-                                                    : "border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                                            }`}
-                                        >
-                                            <span
-                                                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-                                                    isSelected
-                                                        ? "bg-blue-100/80 text-blue-600"
-                                                        : "bg-slate-100 text-slate-500"
-                                                }`}
-                                            >
-                                                <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
-                                            </span>
-                                            <span>
-                                                <span className="block text-sm font-semibold text-[#14161F]">
-                                                    {label}
-                                                </span>
-                                                <span className="mt-0.5 block text-xs text-[#6B7185]">
-                                                    {description}
-                                                </span>
-                                            </span>
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        </div>
+                        <ThemePreferencePicker
+                            preference={preference}
+                            onChange={setPreference}
+                        />
                     </SettingsSection>
 
                     {/* Session */}
@@ -330,54 +230,12 @@ export default function ProfilePage() {
             </div>
 
             {showLogoutConfirmation && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-900/40 px-4 py-6 backdrop-blur-sm">
-                    <section
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="logout-dialog-title"
-                        aria-describedby="logout-dialog-description"
-                        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl shadow-slate-900/20"
-                    >
-                        <h2 id="logout-dialog-title" className="text-lg font-semibold text-slate-900">
-                            Log out?
-                        </h2>
-                        <p className="mt-0.5 text-sm text-slate-500">
-                            End your current session.
-                        </p>
-
-                        <p id="logout-dialog-description" className="mt-5 text-sm leading-relaxed text-slate-600">
-                            Are you sure you want to log out of JPRecall?
-                        </p>
-
-                        {error && (
-                            <div
-                                role="alert"
-                                className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-600"
-                            >
-                                {error}
-                            </div>
-                        )}
-
-                        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-                            <button
-                                type="button"
-                                onClick={closeLogoutConfirmation}
-                                disabled={isLoggingOut}
-                                className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
-                            >
-                                Cancel
-                            </button>
-                            <button
-                                type="button"
-                                onClick={handleLogout}
-                                disabled={isLoggingOut}
-                                className="rounded-xl bg-[#14161F] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#2B2F40] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                            >
-                                {isLoggingOut ? "Logging out..." : "Log out"}
-                            </button>
-                        </div>
-                    </section>
-                </div>
+                <LogoutConfirmationDialog
+                    error={error}
+                    isLoggingOut={isLoggingOut}
+                    onCancel={closeLogoutConfirmation}
+                    onConfirm={() => void handleLogout()}
+                />
             )}
         </>
     );
