@@ -165,33 +165,12 @@ export default function LongTermMemoryPage() {
     return (
         <>
             <div className="min-h-screen bg-[#F7F8FB] font-sans">
-                <div className="mx-auto w-full max-w-[1100px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
-                    {/* Header */}
-                    <header>
-                        <h1 className="text-3xl font-semibold tracking-tight text-[#14161F] sm:text-[34px]">
-                            Memory Library
+                <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-8">
+                    <header className="flex flex-wrap items-baseline gap-3">
+                        <h1 className="mr-auto text-[30px] font-bold tracking-tight text-slate-900">
+                            Memory library
                         </h1>
-                        <p className="mt-1.5 text-sm text-[#6B7185] sm:text-[15px]">
-                            Browse the topics you have already mastered.
-                        </p>
-                    </header>
-
-                    {/* Search + count */}
-                    <div className="mt-6 flex h-[46px] items-center gap-3 rounded-xl border border-[#D9DDE7] bg-white px-4 shadow-sm transition-colors focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20">
-                        <Search
-                            size={18}
-                            className="shrink-0 text-[#8A90A2]"
-                            aria-hidden="true"
-                        />
-                        <input
-                            type="search"
-                            value={search}
-                            onChange={(event) => setSearch(event.target.value)}
-                            placeholder="Search your memory library..."
-                            aria-label="Search your memory library"
-                            className="h-full w-full min-w-0 bg-transparent text-sm text-[#14161F] outline-none placeholder:text-[#9AA0B2]"
-                        />
-                        <span className="shrink-0 text-[13px] text-[#6B7185]">
+                        <span className="text-[13px] text-slate-500">
                             {isLoading ? (
                                 <SkeletonBlock className="h-3 w-16" />
                             ) : fetchError ? (
@@ -200,33 +179,35 @@ export default function LongTermMemoryPage() {
                                 `${filteredTopics.length} topics`
                             )}
                         </span>
+                    </header>
+
+                    <div className="mt-5 flex h-12 items-center gap-3 rounded-full border border-slate-200 px-5 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20">
+                        <Search size={18} className="shrink-0 text-slate-500" aria-hidden="true" />
+                        <input
+                            type="search"
+                            value={search}
+                            onChange={(event) => setSearch(event.target.value)}
+                            placeholder="Search your memory library..."
+                            aria-label="Search your memory library"
+                            className="h-full w-full min-w-0 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500"
+                        />
                     </div>
 
-                    {/* Topics table */}
-                    <div className="mt-4 overflow-hidden rounded-xl border border-[#E1E4EC] bg-white shadow-sm">
-                        <div
-                            className={`${MEMORY_ROW_GRID} hidden h-10 border-b border-[#E1E4EC] bg-[#F3F4F9] text-xs font-medium text-[#6B7185] sm:grid`}
-                        >
-                            <span>Topic</span>
-                            <span>Stored</span>
-                            <span className="text-right">Actions</span>
-                        </div>
-
+                    <div className="mt-5">
                         {isLoading ? (
                             <div
                                 role="status"
                                 aria-label="Loading memory library"
-                                className="divide-y divide-[#ECEEF4]"
+                                className="space-y-2"
                             >
                                 <span className="sr-only">Loading memory library...</span>
                                 {Array.from({ length: 4 }, (_, index) => (
                                     <div
                                         key={index}
                                         aria-hidden="true"
-                                        className={`${MEMORY_ROW_GRID} min-h-[60px] py-3`}
+                                        className={`${MEMORY_ROW_GRID} min-h-[68px] rounded-[18px] bg-[var(--surface-muted)] py-3`}
                                     >
                                         <SkeletonBlock className="h-4 w-2/5 max-w-56" />
-                                        <SkeletonBlock className="hidden h-3 w-20 sm:block" />
                                         <div className="flex justify-end gap-2">
                                             <SkeletonBlock className="h-[34px] w-32 rounded-lg" />
                                             <SkeletonBlock className="h-[34px] w-[34px] rounded-lg" />
@@ -242,7 +223,7 @@ export default function LongTermMemoryPage() {
                                 {fetchError}
                             </div>
                         ) : (
-                            <div className="divide-y divide-[#ECEEF4]">
+                            <div className="space-y-2">
                                 {filteredTopics.map(topic => (
                                     <MemoryTopicRow
                                         key={topic.id}
@@ -305,8 +286,8 @@ export default function LongTermMemoryPage() {
                 <div
                     role="status"
                     className={`fixed bottom-5 right-5 z-[110] flex max-w-[calc(100vw-2.5rem)] items-center gap-3 rounded-xl border bg-white px-4 py-3 shadow-xl shadow-slate-900/10 ${actionMessage.type === "success"
-                            ? "border-emerald-200 text-emerald-700"
-                            : "border-rose-200 text-rose-600"
+                        ? "border-emerald-200 text-emerald-700"
+                        : "border-rose-200 text-rose-600"
                         }`}
                 >
                     <p className="text-sm font-medium">{actionMessage.text}</p>

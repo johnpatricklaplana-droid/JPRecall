@@ -1,10 +1,14 @@
 import { RotateCcw, Trash2 } from "lucide-react";
 import ReviewSchedulePicker from "../ReviewSchedulePicker";
-import { formatMemoryDate, type ReviewIntervalId } from "../../helpers/dateHelper";
+import { formatMemoryDate, type ReviewIntervalId, toInputDate } from "../../helpers/dateHelper";
 import type { Review } from "../../types/types";
 
+// created_at is a full timestamp; show it as the local calendar day.
+const toStoredDay = (value: string) =>
+    value.length === 10 ? value : toInputDate(new Date(value));
+
 export const MEMORY_ROW_GRID =
-    "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 sm:grid-cols-[minmax(0,1fr)_112px_212px] sm:gap-x-4";
+    "flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-[18px]";
 
 type MemoryTopicRowProps = {
     topic: Review;
@@ -36,45 +40,35 @@ export default function MemoryTopicRow({
     onReturnToReview,
 }: Readonly<MemoryTopicRowProps>) {
     return (
-        <div className={isOpen ? "bg-[#F6F7FE]" : ""}>
-            <article
-                className={`${MEMORY_ROW_GRID} min-h-[60px] py-3 transition-colors ${isOpen ? "" : "hover:bg-[#FAFAFD]"}`}
-            >
-                <div className="min-w-0">
+        <div className="rounded-[18px] bg-[var(--surface-muted)]">
+            <article className={`${MEMORY_ROW_GRID} min-h-[68px] py-3`}>
+                <div className="min-w-0 flex-1 basis-48">
                     <h3
                         title={topic.name}
-                        className="truncate text-sm font-medium text-[#1B1E2B] sm:text-[15px]"
+                        className="truncate text-[15px] font-semibold text-slate-900"
                     >
                         {topic.name}
                     </h3>
-                    <p className="mt-0.5 text-xs text-[#6B7185] sm:hidden">
-                        Stored {formatMemoryDate(topic.created_at)}
+                    <p className="mt-1 text-xs text-slate-500">
+                        Stored {formatMemoryDate(toStoredDay(topic.created_at))}
                     </p>
                 </div>
-
-                <span className="hidden text-[13px] text-[#6B7185] sm:block">
-                    {formatMemoryDate(topic.created_at)}
-                </span>
 
                 <div className="flex items-center justify-end gap-2">
                     <button
                         type="button"
                         aria-expanded={isOpen}
                         onClick={() => onToggleReschedule(topic)}
-                        className={`inline-flex h-[34px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-blue-200 px-3 text-[13px] font-medium text-blue-700 transition-colors hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${isOpen ? "bg-blue-50" : "bg-white"}`}
+                        className="inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-semibold text-[var(--accent-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                     >
-                        <RotateCcw
-                            className="h-4 w-4"
-                            strokeWidth={1.8}
-                            aria-hidden="true"
-                        />
+                        <RotateCcw className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
                         {isOpen ? "Cancel" : "Return to review"}
                     </button>
                     <button
                         type="button"
                         aria-label={`Delete ${topic.name}`}
                         onClick={() => onRequestDelete(topic)}
-                        className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-lg border border-[#E1E4EC] bg-white text-rose-600 transition-colors hover:border-rose-200 hover:bg-rose-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
                     >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>

@@ -6,8 +6,8 @@ import { getProfileDetails, type ProfileDetails } from "../helpers/profileHelper
 import { supabase } from "../lib/supbase";
 
 const base =
-    "flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500";
-const active = `${base} bg-blue-50 font-semibold text-blue-600`;
+    "flex w-full cursor-pointer items-center gap-3 rounded-full px-4 py-3 text-left text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500";
+const active = `${base} bg-[var(--text-primary)] font-semibold text-[var(--page-bg)]`;
 const idle = `${base} font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-900`;
 const icon = "h-[18px] w-[18px] shrink-0";
 
@@ -86,14 +86,9 @@ export default function Sidebar() {
             >
                 {/* Brand */}
                 <div className="flex h-14 items-center justify-between px-5 md:h-20">
-                    <div className="flex items-center gap-3">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-base font-bold text-white shadow-sm shadow-blue-600/30">
-                            R
-                        </span>
-                        <span className="text-[17px] font-bold tracking-tight text-slate-900">
-                            JPRecall
-                        </span>
-                    </div>
+                    <span className="text-lg font-bold tracking-tight text-slate-900">
+                        JPRecall
+                    </span>
                     <button
                         type="button"
                         onClick={() => setOpen(false)}
@@ -135,7 +130,7 @@ export default function Sidebar() {
                                     strokeWidth={1.75}
                                     aria-hidden="true"
                                 />
-                                <span>Long term memory</span>
+                                <span>Long-term memory</span>
                             </NavLink>
                         </li>
                     </ul>
@@ -149,7 +144,7 @@ export default function Sidebar() {
                         end
                         onClick={() => setOpen(false)}
                         className={({ isActive }) =>
-                            `flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${isActive ? "bg-blue-50" : "hover:bg-slate-50"
+                            `flex w-full items-center gap-3 rounded-full px-3 py-2 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${isActive ? "bg-[var(--surface-muted)] ring-1 ring-[var(--text-primary)]" : "hover:bg-slate-50"
                             }`
                         }
                     >

@@ -45,25 +45,10 @@ export default function DynamicBox({
     const daysOverdue =
         status === "past" ? getDaysOverdue(review.scheduled_at) : 0;
 
-    const styles: Record<
-        DateStatus,
-        {
-            indicator: string;
-            statusText: string;
-        }
-    > = {
-        today: {
-            indicator: "bg-blue-500",
-            statusText: "text-blue-600",
-        },
-        past: {
-            indicator: "bg-rose-500",
-            statusText: "text-rose-500",
-        },
-        future: {
-            indicator: "bg-emerald-500",
-            statusText: "text-emerald-600",
-        },
+    const styles: Record<DateStatus, { statusText: string }> = {
+        today: { statusText: "text-[var(--text-secondary)]" },
+        past: { statusText: "text-[var(--rose-text)]" },
+        future: { statusText: "text-[var(--text-secondary)]" },
     };
 
     const style = styles[status];
@@ -76,29 +61,22 @@ export default function DynamicBox({
                 : "Upcoming";
 
     return (
-        <article className="group relative flex min-w-0 items-center gap-3 rounded-lg px-3 py-3.5 transition-colors hover:bg-slate-50/80">
-            <span
-                className={`h-2 w-2 shrink-0 rounded-full ${style.indicator}`}
-            />
-
+        <article className="relative flex min-w-0 items-center gap-3 rounded-[18px] bg-[var(--surface-muted)] px-[18px] py-3">
             <div className="min-w-0 flex-1">
                 <h3
                     title={review.name}
-                    className="truncate text-sm font-semibold text-slate-800"
+                    className="truncate text-[15px] font-semibold text-slate-900"
                 >
                     {review.name}
                 </h3>
 
-                <p className="mt-0.5 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-slate-500">
                     Due {formatScheduledDate(review.scheduled_at)}
+                    <span className={`ml-3 font-semibold ${style.statusText}`}>
+                        {statusLabel}
+                    </span>
                 </p>
             </div>
-
-            <span
-                className={`shrink-0 text-xs font-semibold ${style.statusText}`}
-            >
-                {statusLabel}
-            </span>
 
             <ReviewActionMenu
                 review={review}

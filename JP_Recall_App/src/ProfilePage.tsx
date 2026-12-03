@@ -73,9 +73,9 @@ export default function ProfilePage() {
     return (
         <>
             <div className="min-h-screen bg-[#FBFBFD] font-sans">
-                <div className="mx-auto w-full max-w-[1000px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
-                    <header className="mb-6">
-                        <h1 className="text-3xl font-semibold tracking-tight text-[#14161F] sm:text-[34px]">
+                <div className="mx-auto w-full max-w-3xl space-y-5 px-4 py-8 sm:px-8">
+                    <header>
+                        <h1 className="text-[30px] font-bold tracking-tight text-slate-900">
                             Profile
                         </h1>
                         <p className="mt-1.5 text-sm text-[#6B7185] sm:text-[15px]">
@@ -88,8 +88,8 @@ export default function ProfilePage() {
                         title="Account"
                         description="Your sign-in details."
                     >
-                        <div className="divide-y divide-[#ECEEF4] rounded-xl border border-[#E1E4EC] bg-white shadow-sm">
-                            <div className="flex items-center gap-3.5 px-5 py-4">
+                        <div className="divide-y divide-[var(--border-subtle)]">
+                            <div className="flex items-center gap-3.5 py-3">
                                 {isLoading ? (
                                     <div className="h-11 w-11 shrink-0 animate-pulse rounded-full bg-blue-100" />
                                 ) : (
@@ -106,13 +106,13 @@ export default function ProfilePage() {
                             </div>
 
                             {isLoading ? (
-                                <div className="px-5 py-4">
+                                <div className="py-3">
                                     <p className="text-sm text-[#6B7185]">Loading profile...</p>
                                 </div>
                             ) : (
                                 <>
                                     {displayName && (
-                                        <div className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:gap-4">
+                                        <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:gap-4">
                                             <span className="w-28 shrink-0 text-[13px] text-[#6B7185]">
                                                 Name
                                             </span>
@@ -121,7 +121,7 @@ export default function ProfilePage() {
                                             </span>
                                         </div>
                                     )}
-                                    <div className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:gap-4">
+                                    <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:gap-4">
                                         <span className="w-28 shrink-0 text-[13px] text-[#6B7185]">
                                             Signed in as
                                         </span>
@@ -149,8 +149,8 @@ export default function ProfilePage() {
                         title="Current session"
                         description="Log out securely from this device."
                     >
-                        <div className="rounded-xl border border-[#E1E4EC] bg-white shadow-sm">
-                            <div className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <div className="flex flex-col gap-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                                 <p className="text-sm text-[#2B2F40]">
                                     End your session on this device.
                                 </p>
@@ -162,7 +162,7 @@ export default function ProfilePage() {
                                         setShowLogoutConfirmation(true);
                                     }}
                                     disabled={isLoading}
-                                    className="inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[9px] bg-[#14161F] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#2B2F40] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-slate-200 px-5 text-[13px] font-semibold text-slate-900 transition-colors hover:bg-[var(--hover-bg)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     <svg
                                         className="h-4 w-4"
@@ -179,7 +179,7 @@ export default function ProfilePage() {
                             </div>
 
                             {error && (
-                                <div className="px-5 pb-4">
+                                <div className="pb-3">
                                     <div
                                         role="alert"
                                         className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-600"
@@ -197,15 +197,15 @@ export default function ProfilePage() {
                         description="Permanently remove your account."
                         danger
                     >
-                        <div className="rounded-xl border border-[#F0CACE] bg-white shadow-sm">
-                            <div className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <div className="flex flex-col gap-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                                 <p className="max-w-xs text-sm text-[#2B2F40]">
                                     Your account and all of your topics will be removed. This can't be undone.
                                 </p>
 
                                 <button
                                     type="button"
-                                    className="inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[9px] border border-[#E58B95] bg-[#FFF1F2] px-4 text-[13px] font-medium text-[#B4262F] transition-colors hover:bg-[#FFE4E6] focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2"
+                                    className="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--rose-text)] px-5 text-[13px] font-medium text-[#B4262F] transition-colors hover:bg-[var(--rose-soft)] focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2"
                                 >
                                     <svg
                                         className="h-4 w-4"

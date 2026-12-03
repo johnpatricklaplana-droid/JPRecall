@@ -164,70 +164,45 @@ export default function ReviewSchedulePage() {
     return (
         <>
             <div className="relative min-h-screen overflow-x-clip bg-[#F6F7FC] font-sans">
-                {/* Decorative background swoosh */}
-                <svg
-                    aria-hidden="true"
-                    viewBox="0 0 760 360"
-                    fill="none"
-                    className="pointer-events-none absolute -right-20 -top-16 h-[360px] w-[760px] max-w-none"
-                >
-                    <defs>
-                        <linearGradient id="bg-swoosh" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stopColor="var(--ambient-start)" stopOpacity="0.55" />
-                            <stop offset="100%" stopColor="var(--ambient-end)" stopOpacity="0.15" />
-                        </linearGradient>
-                    </defs>
-                    <path
-                        d="M760 0V250C660 300 560 190 430 150C330 120 220 150 160 0H760Z"
-                        fill="url(#bg-swoosh)"
-                    />
-                    <path
-                        d="M760 0V190C690 230 600 140 500 110C420 86 340 100 290 0H760Z"
-                        fill="var(--ambient-fill)"
-                        fillOpacity="0.18"
-                    />
-                </svg>
+                <div className="relative mx-auto w-full max-w-5xl px-4 py-8 sm:px-8">
+                    <header className="flex flex-wrap items-center gap-3">
+                        <h1 className="mr-auto text-[30px] font-bold tracking-tight text-slate-900">
+                            Your week
+                        </h1>
 
-                <div className="relative mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
-                    {/* Header */}
-                    <header className="flex justify-end gap-4">
+                        <button
+                            type="button"
+                            aria-label="Search"
+                            className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                        >
+                            <Search className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
+                        </button>
 
-                        <div className="flex items-center gap-3">
-                            <button
-                                type="button"
-                                aria-label="Search"
-                                className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-sm transition-colors hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                            >
-                                <Search className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
-                            </button>
-
-                            <button
-                                type="button"
-                                onClick={() => setIsLogStudyOpen(true)}
-                                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(37,99,235,0.7)] transition-colors hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F7FC]"
-                            >
-                                <Plus className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
-                                Log study
-                            </button>
-                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setIsLogStudyOpen(true)}
+                            className="inline-flex h-12 items-center gap-2 rounded-full bg-blue-600 px-6 text-sm font-bold text-white transition-colors hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                        >
+                            <Plus className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
+                            Log study
+                        </button>
                     </header>
 
-                    <div className="mt-8 grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
+                    <div className="mt-7 space-y-7">
                         <ReviewScheduleSummary
                             counts={reviewCounts}
                             isLoading={isLoading}
                             hasError={Boolean(fetchError)}
                         />
 
-                        {/* Right column: review schedule */}
-                        <section className="min-w-0 rounded-2xl border border-white bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_28px_-16px_rgba(37,99,235,0.18)] sm:p-6">
+                        <section className="min-w-0">
                             <div className="flex items-center justify-between gap-3">
-                                <h2 className="text-lg font-bold tracking-tight text-slate-900">
+                                <h2 className="text-[17px] font-semibold text-slate-900">
                                     Review Schedule
                                 </h2>
 
                                 {!isLoading && !fetchError && (
-                                    <span aria-live="polite" className="text-xs tabular-nums text-slate-400">
+                                    <span aria-live="polite" className="text-xs tabular-nums text-slate-500">
                                         Loaded {reviews.length} of {reviewCounts.total}
                                     </span>
                                 )}
@@ -281,7 +256,7 @@ export default function ReviewSchedulePage() {
                                         </p>
                                     </div>
                                 ) : (
-                                    <div className="divide-y divide-slate-100">
+                                    <div className="space-y-2">
                                         {reviews.map(review => (
                                             <DynamicBox
                                                 key={review.id}

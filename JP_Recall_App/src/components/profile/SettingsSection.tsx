@@ -14,18 +14,19 @@ export default function SettingsSection({
     children,
 }: Readonly<SettingsSectionProps>) {
     return (
-        <section className="grid grid-cols-1 gap-4 border-t border-[#E5E7EE] py-7 last:border-b md:grid-cols-[220px_minmax(0,1fr)] md:gap-10">
-            <div>
-                <h2
-                    className={`text-sm font-semibold ${danger ? "text-[#A32D2D]" : "text-[#14161F]"}`}
-                >
-                    {title}
-                </h2>
-                <p className="mt-1 text-[13px] leading-relaxed text-[#6B7185]">
-                    {description}
-                </p>
-            </div>
-            <div className="min-w-0">{children}</div>
+        <section
+            className={`rounded-[18px] p-5 ${danger
+                ? "border border-[var(--rose-text)]"
+                : "bg-[var(--surface-muted)]"
+                }`}
+        >
+            <h2 className={`text-base font-semibold ${danger ? "text-[var(--rose-text)]" : "text-slate-900"}`}>
+                {title}
+            </h2>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">
+                {description}
+            </p>
+            <div className="mt-4 min-w-0">{children}</div>
         </section>
     );
 }

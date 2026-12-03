@@ -15,7 +15,7 @@ function Layout() {
         <div>
             <Sidebar />
 
-            <main className="min-h-screen bg-[#F6F7FC] md:pl-64">
+            <main className="min-h-screen bg-[#F6F7FC] pt-14 md:pl-64 md:pt-0">
                 <Outlet />
             </main>
         </div>
