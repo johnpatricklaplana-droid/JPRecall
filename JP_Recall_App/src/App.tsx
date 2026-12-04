@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { supabase } from "./lib/supbase";
 import ReviewSchedulePage from "./pages/ReviewSched";
@@ -10,13 +10,20 @@ import LoginPage from "./LoginPage";
 import ProfilePage from "./ProfilePage";
 import { ThemeProvider } from "./contexts/ThemeContext";
 
+// Loaded only when needed, so React Flow does not slow down the other pages.
+const RoadmapListPage = lazy(() => import("./features/roadmaps/RoadmapListPage"));
+const RoadmapEditorPage = lazy(() => import("./features/roadmaps/RoadmapEditorPage"));
+const RoadmapViewerPage = lazy(() => import("./features/roadmaps/RoadmapViewerPage"));
+
 function Layout() {
     return (
         <div>
             <Sidebar />
 
             <main className="min-h-screen bg-[#F6F7FC] pt-14 md:pl-64 md:pt-0">
-                <Outlet />
+                <Suspense fallback={<FullPageStatus text="Loading..." />}>
+                    <Outlet />
+                </Suspense>
             </main>
         </div>
     );
@@ -116,6 +123,9 @@ export default function App() {
                     <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
                         <Route path="/long-term-memory" element={<LongTermMemoryPage />} />
                         <Route path="/review" element={<ReviewSchedulePage />} />
+                        <Route path="/roadmaps" element={<RoadmapListPage />} />
+                        <Route path="/roadmaps/:roadmapId/view" element={<RoadmapViewerPage />} />
+                        <Route path="/roadmaps/:roadmapId" element={<RoadmapEditorPage />} />
                         <Route path="/my-topics" element={<div className="p-8 text-slate-900">My Topics</div>} />
                         <Route path="/settings" element={<div className="p-8 text-slate-900">Settings</div>} />
                         <Route path="/profile" element={<ProfilePage />} />

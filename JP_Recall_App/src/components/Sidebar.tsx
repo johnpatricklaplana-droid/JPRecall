@@ -1,4 +1,4 @@
-import { Brain, ChevronDown } from "lucide-react";
+import { Brain, ChevronDown, Network } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import ProfileAvatar from "./ProfileAvatar";
@@ -131,6 +131,20 @@ export default function Sidebar() {
                                     aria-hidden="true"
                                 />
                                 <span>Long-term memory</span>
+                            </NavLink>
+                        </li>
+                        <li>
+                            <NavLink
+                                to="/roadmaps"
+                                onClick={() => setOpen(false)}
+                                className={({ isActive }) => isActive ? active : idle}
+                            >
+                                <Network
+                                    className={icon}
+                                    strokeWidth={1.75}
+                                    aria-hidden="true"
+                                />
+                                <span>Roadmaps</span>
                             </NavLink>
                         </li>
                     </ul>
