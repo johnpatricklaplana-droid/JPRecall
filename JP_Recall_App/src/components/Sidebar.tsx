@@ -4,6 +4,7 @@ import { NavLink } from "react-router-dom";
 import ProfileAvatar from "./ProfileAvatar";
 import { getProfileDetails, type ProfileDetails } from "../helpers/profileHelper";
 import { supabase } from "../lib/supbase";
+import logoMark from "../assets/logo-mark.png";
 
 const base =
     "flex w-full cursor-pointer items-center gap-3 rounded-full px-4 py-3 text-left text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500";
@@ -49,10 +50,13 @@ export default function Sidebar() {
         <>
             {/* Mobile top bar */}
             <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-slate-200 bg-white px-4 md:hidden">
-                <div className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white shadow-sm shadow-blue-600/30">
-                        R
-                    </span>
+                <div className="flex items-center gap-2">
+                    <img
+                        src={logoMark}
+                        alt=""
+                        className="h-9 w-9 rounded-md object-cover"
+                        aria-hidden="true"
+                    />
                     <span className="text-base font-bold tracking-tight text-slate-900">
                         JPRecall
                     </span>
@@ -86,9 +90,17 @@ export default function Sidebar() {
             >
                 {/* Brand */}
                 <div className="flex h-14 items-center justify-between px-5 md:h-20">
-                    <span className="text-lg font-bold tracking-tight text-slate-900">
-                        JPRecall
-                    </span>
+                    <div className="flex items-center gap-3">
+                        <img
+                            src={logoMark}
+                            alt=""
+                            className="h-11 w-11 rounded-lg object-cover"
+                            aria-hidden="true"
+                        />
+                        <span className="text-lg font-bold tracking-tight text-slate-900">
+                            JPRecall
+                        </span>
+                    </div>
                     <button
                         type="button"
                         onClick={() => setOpen(false)}
