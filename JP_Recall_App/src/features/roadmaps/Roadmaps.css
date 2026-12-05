@@ -275,10 +275,16 @@
 
 .rm-node-remove,
 .rm-edge-remove {
-    border: 1px solid var(--border-subtle);
+    border: 1px solid #fecaca;
     border-radius: 999px;
-    background: var(--surface);
-    color: var(--text-primary);
+    background: #fff;
+    color: #dc2626;
+}
+
+.rm-node-remove:hover,
+.rm-edge-remove:hover {
+    background: #fef2f2;
+    color: #b91c1c;
 }
 
 .rm-edge-remove {
@@ -380,6 +386,15 @@
 
 .rm-tool[aria-pressed="true"] {
     color: var(--accent-text);
+}
+
+.rm-tool--danger {
+    color: #dc2626;
+}
+
+.rm-tool--danger:hover:not(:disabled) {
+    background: #fef2f2;
+    color: #b91c1c;
 }
 
 .rm-hint,

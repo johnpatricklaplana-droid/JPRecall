@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { CircleCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import AuthBrand from "./components/auth/AuthBrand";
 import GoogleAuthButton from "./components/auth/GoogleAuthButton";
@@ -188,19 +189,7 @@ export default function RegisterPage() {
                     <div role="status" aria-live="polite">
                         {done && (
                             <p className="flex items-start gap-2 text-sm text-emerald-700">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth={2}
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    aria-hidden="true"
-                                    className="mt-0.5 h-4 w-4 shrink-0"
-                                >
-                                    <path d="M5 12.5l4.5 4.5L19 7.5" />
-                                </svg>
+                                <CircleCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                                 <span>Account details look good.</span>
                             </p>
                         )}

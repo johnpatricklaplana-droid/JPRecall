@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { UserRound } from "lucide-react";
 
 type ProfileAvatarProps = {
     avatarUrl: string;
@@ -42,17 +43,7 @@ export default function ProfileAvatar({
             aria-hidden={decorative || undefined}
             className={`${sizeClass} flex shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-slate-500`}
         >
-            <svg
-                className="h-1/2 w-1/2"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={1.5}
-                aria-hidden="true"
-            >
-                <circle cx="12" cy="8" r="4" />
-                <path strokeLinecap="round" d="M4 21a8 8 0 0 1 16 0" />
-            </svg>
+            <UserRound className="h-1/2 w-1/2" strokeWidth={1.5} aria-hidden="true" />
         </div>
     );
 }

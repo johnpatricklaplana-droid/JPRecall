@@ -84,7 +84,7 @@ export default function RoadmapListPage() {
                             </Link>
                             <button
                                 type="button"
-                                className="rm-tool"
+                                className="rm-tool rm-tool--danger"
                                 aria-label={`Delete ${roadmap.title}`}
                                 title="Delete roadmap"
                                 disabled={deletingId !== null}

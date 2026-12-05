@@ -1,5 +1,6 @@
 import { CircleCheck, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { normalizeExternalUrl } from "../helpers/urlHelper";
 import { supabase } from "../lib/supbase";
 import {
     REVIEW_OPTIONS,
@@ -20,15 +21,18 @@ export default function LogStudyModal({
     onSaved,
 }: Readonly<LogStudyModalProps>) {
     const [topic, setTopic] = useState("");
+    const [link, setLink] = useState("");
     const [interval, setInterval] = useState<ReviewIntervalId>("1d");
     const [customDate, setCustomDate] = useState("");
     const [topicError, setTopicError] = useState("");
+    const [linkError, setLinkError] = useState("");
     const [dateError, setDateError] = useState("");
     const [confirmation, setConfirmation] = useState("");
     const [saveError, setSaveError] = useState("");
     const [isSaving, setIsSaving] = useState(false);
     const dialogRef = useRef<HTMLElement>(null);
     const topicInputRef = useRef<HTMLInputElement>(null);
+    const linkInputRef = useRef<HTMLInputElement>(null);
     const onCloseRef = useRef(onClose);
     const isSavingRef = useRef(isSaving);
     const minDate = getMinimumReviewDate();
@@ -87,6 +91,7 @@ export default function LogStudyModal({
 
     const clearMessages = () => {
         setTopicError("");
+        setLinkError("");
         setDateError("");
         setConfirmation("");
         setSaveError("");
@@ -102,9 +107,19 @@ export default function LogStudyModal({
         clearMessages();
 
         const trimmedTopic = topic.trim();
+        const trimmedLink = link.trim();
         if (!trimmedTopic) {
             setTopicError("Enter a topic to continue.");
             topicInputRef.current?.focus();
+            return;
+        }
+
+        const normalizedLink = trimmedLink
+            ? normalizeExternalUrl(trimmedLink)
+            : null;
+        if (trimmedLink && !normalizedLink) {
+            setLinkError("Enter a valid website link.");
+            linkInputRef.current?.focus();
             return;
         }
 
@@ -125,6 +140,7 @@ export default function LogStudyModal({
                 .insert({
                     name: trimmedTopic,
                     scheduled_at: reviewDate,
+                    link: normalizedLink,
                 });
 
             if (error) {
@@ -144,6 +160,7 @@ export default function LogStudyModal({
                 )}.`
             );
             setTopic("");
+            setLink("");
             setInterval("1d");
             setCustomDate("");
             onSaved();
@@ -210,6 +227,32 @@ export default function LogStudyModal({
                         {topicError && (
                             <p id="log-study-topic-error" role="alert" className="mt-2 text-sm text-[var(--rose-text)]">
                                 {topicError}
+                            </p>
+                        )}
+                    </div>
+
+                    <div>
+                        <label htmlFor="log-study-link" className="mb-2 block text-sm font-medium">
+                            Link <span className="font-normal text-[var(--text-secondary)]">(optional)</span>
+                        </label>
+                        <input
+                            ref={linkInputRef}
+                            id="log-study-link"
+                            type="url"
+                            inputMode="url"
+                            value={link}
+                            onChange={(event) => {
+                                setLink(event.target.value);
+                                clearMessages();
+                            }}
+                            placeholder="e.g. youtube.com/watch?v=..."
+                            aria-invalid={Boolean(linkError)}
+                            aria-describedby={linkError ? "log-study-link-error" : undefined}
+                            className={`${fieldClass} ${linkError ? "border-rose-500" : "border-[var(--border-subtle)]"}`}
+                        />
+                        {linkError && (
+                            <p id="log-study-link-error" role="alert" className="mt-2 text-sm text-[var(--rose-text)]">
+                                {linkError}
                             </p>
                         )}
                     </div>

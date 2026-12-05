@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, Search } from "lucide-react";
+import { Check, Plus, Search, TriangleAlert } from "lucide-react";
 import { supabase } from "../lib/supbase";
 import DeleteReviewDialog from "../components/DeleteReviewDialog";
 import DynamicBox from "../components/DynamicBox";
@@ -341,27 +341,11 @@ export default function ReviewSchedulePage() {
                         : "border-rose-200 text-rose-600"
                         }`}
                 >
-                    <svg
-                        className="h-5 w-5 shrink-0"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                    >
-                        {actionMessage.type === "success" ? (
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="m5 12 4 4L19 6"
-                            />
-                        ) : (
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M12 9v4m0 4h.01M10.3 3.9 2.7 17.2A2 2 0 0 0 4.4 20h15.2a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"
-                            />
-                        )}
-                    </svg>
+                    {actionMessage.type === "success" ? (
+                        <Check className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    ) : (
+                        <TriangleAlert className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    )}
 
                     <p className="min-w-0 text-sm font-medium">
                         {actionMessage.text}

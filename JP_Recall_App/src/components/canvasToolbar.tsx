@@ -20,13 +20,14 @@ type ToolButtonProps = {
     onClick: () => void;
     pressed?: boolean;
     disabled?: boolean;
+    danger?: boolean;
 };
 
-function ToolButton({ label, icon: Icon, onClick, pressed, disabled }: Readonly<ToolButtonProps>) {
+function ToolButton({ label, icon: Icon, onClick, pressed, disabled, danger }: Readonly<ToolButtonProps>) {
     return (
         <button
             type="button"
-            className="rm-tool"
+            className={`rm-tool${danger ? " rm-tool--danger" : ""}`}
             aria-label={label}
             title={label}
             aria-pressed={pressed}
@@ -62,7 +63,7 @@ export function CanvasToolbar({
             <ToolButton label="Add skill" icon={Box} onClick={onAddSkill} />
             <ToolButton label="Connect skills" icon={Link} pressed={tool === "link"} onClick={() => onToolChange("link")} />
             <ToolButton label="Rename skill" icon={Type} pressed={tool === "text"} onClick={onEditText} />
-            <ToolButton label="Delete selected" icon={Trash2} disabled={!hasSelection} onClick={onDelete} />
+            <ToolButton label="Delete selected" icon={Trash2} disabled={!hasSelection} onClick={onDelete} danger />
         </div>
     );
 }

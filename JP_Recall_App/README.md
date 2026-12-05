@@ -119,8 +119,13 @@ A compatible schema is:
 | `scheduled_at` | `date` | Next review date |
 | `created_at` | `timestamptz` | Record creation time |
 | `is_reviewed` | `boolean` | Whether the topic is in long-term memory |
+| `link` | `text`, nullable | Optional URL for the topic |
 
-The table should expose `id`, `name`, `scheduled_at`, `created_at`, and `is_reviewed` through the Supabase Data API.
+The table should expose `id`, `name`, `scheduled_at`, `created_at`, `is_reviewed`, and `link` through the Supabase Data API. For an existing database, run this in the Supabase SQL Editor:
+
+```sql
+ALTER TABLE public.to_review ADD COLUMN IF NOT EXISTS link text;
+```
 
 > **Security note:** Before exposing the app to multiple users, add a `user_id` column referencing `auth.users(id)`, filter inserts and queries by the authenticated user, and enforce Row Level Security policies. The current application code authenticates users but its topic queries do not yet include a user ownership column.
 

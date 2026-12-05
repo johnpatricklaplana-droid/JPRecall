@@ -1,3 +1,4 @@
+import { Trash2 } from "lucide-react";
 import type { Review } from "../types/types";
 
 type DeleteReviewDialogProps = {
@@ -25,20 +26,8 @@ export default function DeleteReviewDialog({
                 className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl shadow-slate-900/20"
             >
                 <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-500">
-                        <svg
-                            className="h-5 w-5"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth={1.8}
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 11v5m4-5v5"
-                            />
-                        </svg>
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-700">
+                        <Trash2 className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
                         <h2 id="delete-dialog-title" className="text-lg font-bold text-slate-900">
@@ -84,7 +73,7 @@ export default function DeleteReviewDialog({
                         type="button"
                         onClick={onConfirm}
                         disabled={isDeleting}
-                        className="flex items-center justify-center gap-2 rounded-xl bg-rose-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-rose-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isDeleting ? "Deleting..." : "Delete topic"}
                     </button>

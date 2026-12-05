@@ -1,4 +1,6 @@
+import { ExternalLink } from "lucide-react";
 import { getDateStatus, type DateStatus } from "../helpers/dateHelper";
+import { normalizeExternalUrl } from "../helpers/urlHelper";
 import type { Review } from "../types/types";
 import ReviewActionMenu from "./ReviewActionMenu";
 
@@ -41,13 +43,14 @@ export default function DynamicBox({
     markingReviewId,
 }: Readonly<DynamicBoxProps>) {
     const status = getDateStatus(review.scheduled_at);
+    const link = review.link ? normalizeExternalUrl(review.link) : null;
 
     const daysOverdue =
         status === "past" ? getDaysOverdue(review.scheduled_at) : 0;
 
     const styles: Record<DateStatus, { statusText: string }> = {
         today: { statusText: "text-[var(--text-secondary)]" },
-        past: { statusText: "text-[var(--rose-text)]" },
+        past: { statusText: "text-red-600" },
         future: { statusText: "text-[var(--text-secondary)]" },
     };
 
@@ -63,11 +66,21 @@ export default function DynamicBox({
     return (
         <article className="relative flex min-w-0 items-center gap-3 rounded-[18px] bg-[var(--surface-muted)] px-[18px] py-3">
             <div className="min-w-0 flex-1">
-                <h3
-                    title={review.name}
-                    className="truncate text-[15px] font-semibold text-slate-900"
-                >
-                    {review.name}
+                <h3 title={review.name} className="truncate text-[15px] font-semibold text-slate-900">
+                    {link ? (
+                        <a
+                            href={link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex max-w-full items-center gap-1.5 hover:text-[var(--accent-text)] hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-[var(--accent-fill)]"
+                        >
+                            <span className="truncate">{review.name}</span>
+                            <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
+                            <span className="sr-only">(opens in a new tab)</span>
+                        </a>
+                    ) : (
+                        review.name
+                    )}
                 </h3>
 
                 <p className="mt-1 text-xs text-slate-500">

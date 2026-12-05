@@ -1,4 +1,4 @@
-import { Brain, ChevronDown, Network } from "lucide-react";
+import { Brain, CalendarDays, ChevronDown, Menu, Network, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import ProfileAvatar from "./ProfileAvatar";
@@ -67,9 +67,7 @@ export default function Sidebar() {
                     aria-label="Open navigation"
                     className="rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
-                        <path d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
+                    <Menu className="h-5 w-5" aria-hidden="true" />
                 </button>
             </header>
 
@@ -107,9 +105,7 @@ export default function Sidebar() {
                         aria-label="Close navigation"
                         className="rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 md:hidden"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
-                            <path d="M6 6l12 12M18 6L6 18" />
-                        </svg>
+                        <X className="h-5 w-5" aria-hidden="true" />
                     </button>
                 </div>
 
@@ -123,10 +119,7 @@ export default function Sidebar() {
                                 onClick={() => setOpen(false)}
                                 className={({ isActive }) => isActive ? active : idle}
                             >
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={icon}>
-                                    <rect x="3" y="5" width="18" height="16" rx="2" />
-                                    <path d="M16 3v4M8 3v4M3 11h18" />
-                                </svg>
+                                <CalendarDays className={icon} strokeWidth={1.75} aria-hidden="true" />
                                 <span>Review Schedule</span>
                             </NavLink>
                         </li>

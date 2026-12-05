@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { LogOut, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import LogoutConfirmationDialog from "./components/profile/LogoutConfirmationDialog";
 import ProfileAvatar from "./components/ProfileAvatar";
@@ -164,16 +165,7 @@ export default function ProfilePage() {
                                     disabled={isLoading}
                                     className="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-slate-200 px-5 text-[13px] font-semibold text-slate-900 transition-colors hover:bg-[var(--hover-bg)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                                 >
-                                    <svg
-                                        className="h-4 w-4"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        strokeWidth={1.8}
-                                        aria-hidden="true"
-                                    >
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M10 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5M14 8l4 4-4 4m4-4H9" />
-                                    </svg>
+                                    <LogOut className="h-4 w-4" aria-hidden="true" />
                                     Log out
                                 </button>
                             </div>
@@ -205,22 +197,9 @@ export default function ProfilePage() {
 
                                 <button
                                     type="button"
-                                    className="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--rose-text)] px-5 text-[13px] font-medium text-[#B4262F] transition-colors hover:bg-[var(--rose-soft)] focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2"
+                                    className="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-red-600 px-5 text-[13px] font-semibold text-red-600 transition-colors hover:bg-red-50 hover:text-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
                                 >
-                                    <svg
-                                        className="h-4 w-4"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                        strokeWidth={1.8}
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 11v5m4-5v5"
-                                        />
-                                    </svg>
+                                    <Trash2 className="h-4 w-4" aria-hidden="true" />
                                     Delete account
                                 </button>
                             </div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { TriangleAlert } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "./lib/supbase";
 
@@ -96,20 +97,7 @@ export default function AuthCallback() {
                 {error ? (
                     <>
                         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-red-400/20 bg-red-400/10 text-red-300">
-                            <svg
-                                aria-hidden="true"
-                                className="h-6 w-6"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                                strokeWidth={1.8}
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M12 9v4m0 4h.01M10.3 3.9 2.7 17.2A2 2 0 0 0 4.4 20h15.2a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"
-                                />
-                            </svg>
+                            <TriangleAlert className="h-6 w-6" aria-hidden="true" />
                         </div>
                         <h1 className="mt-5 text-xl font-semibold tracking-tight">
                             Authentication unsuccessful
