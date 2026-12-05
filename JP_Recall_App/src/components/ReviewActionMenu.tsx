@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
-import { CalendarDays, Check, MoreVertical, Pencil, Trash2 } from "lucide-react";
+import { Check, MoreVertical, Pencil, Trash2 } from "lucide-react";
 import type { Review } from "../types/types";
 
 type ReviewActionMenuProps = {
     review: Review;
     onDelete: (review: Review) => void;
+    onEdit: (review: Review) => void;
     onMarkReviewed: (review: Review) => void;
     isMarking: boolean;
 };
@@ -12,6 +13,7 @@ type ReviewActionMenuProps = {
 export default function ReviewActionMenu({
     review,
     onDelete,
+    onEdit,
     onMarkReviewed,
     isMarking,
 }: Readonly<ReviewActionMenuProps>) {
@@ -46,25 +48,17 @@ export default function ReviewActionMenu({
             </button>
 
             <div
-                className={`absolute right-0 z-50 hidden w-48 group-hover/menu:block group-focus-within/menu:block ${
-                    opensUp ? "bottom-full pb-2" : "top-full pt-2"
-                }`}
+                className={`absolute right-0 z-50 hidden w-48 group-hover/menu:block group-focus-within/menu:block ${opensUp ? "bottom-full pb-2" : "top-full pt-2"
+                    }`}
             >
                 <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10">
                     <button
                         type="button"
+                        onClick={() => onEdit(review)}
                         className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
                     >
                         <Pencil className="h-4 w-4 text-slate-400" aria-hidden="true" />
                         Edit
-                    </button>
-
-                    <button
-                        type="button"
-                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
-                    >
-                        <CalendarDays className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-                        Reschedule
                     </button>
 
                     <button

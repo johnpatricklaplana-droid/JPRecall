@@ -10,20 +10,27 @@ import {
     resolveReviewDate,
     type ReviewIntervalId,
 } from "../helpers/dateHelper";
+import type { Review } from "../types/types";
 
 type LogStudyModalProps = {
     onClose: () => void;
     onSaved: () => void;
+    /** Pass a review to edit it. Leave it out to log a new study. */
+    review?: Review;
 };
 
 export default function LogStudyModal({
     onClose,
     onSaved,
+    review,
 }: Readonly<LogStudyModalProps>) {
-    const [topic, setTopic] = useState("");
-    const [link, setLink] = useState("");
-    const [interval, setInterval] = useState<ReviewIntervalId>("1d");
-    const [customDate, setCustomDate] = useState("");
+    const isEditing = review !== undefined;
+    const originalDate = review?.scheduled_at.slice(0, 10) ?? "";
+    const [topic, setTopic] = useState(review?.name ?? "");
+    const [link, setLink] = useState(review?.link ?? "");
+    // Editing starts on "Custom" with the current date, so nothing moves by accident.
+    const [interval, setInterval] = useState<ReviewIntervalId>(isEditing ? "custom" : "1d");
+    const [customDate, setCustomDate] = useState(originalDate);
     const [topicError, setTopicError] = useState("");
     const [linkError, setLinkError] = useState("");
     const [dateError, setDateError] = useState("");
@@ -128,13 +135,38 @@ export default function LogStudyModal({
             return;
         }
 
-        if (reviewDate < minDate) {
+        // An unchanged date may be today or overdue; only a new date must be later.
+        if (reviewDate !== originalDate && reviewDate < minDate) {
             setDateError("Choose a date after today.");
             return;
         }
 
         setIsSaving(true);
         try {
+            if (review) {
+                const { data, error } = await supabase
+                    .from("to_review")
+                    .update({
+                        name: trimmedTopic,
+                        scheduled_at: reviewDate,
+                        link: normalizedLink,
+                    })
+                    .eq("id", review.id)
+                    .eq("is_reviewed", false)
+                    .select("id")
+                    .maybeSingle();
+
+                if (error || !data) {
+                    console.error("Failed to update study topic:", error);
+                    setSaveError("Unable to save your changes. Please try again.");
+                    return;
+                }
+
+                onSaved();
+                onClose();
+                return;
+            }
+
             const { error } = await supabase
                 .from("to_review")
                 .insert({
@@ -191,11 +223,11 @@ export default function LogStudyModal({
             >
                 <header className="flex items-center justify-between">
                     <h2 id="log-study-title" className="text-lg font-semibold">
-                        Log study
+                        {isEditing ? "Edit review" : "Log study"}
                     </h2>
                     <button
                         type="button"
-                        aria-label="Close log study dialog"
+                        aria-label="Close dialog"
                         onClick={requestClose}
                         disabled={isSaving}
                         className="-mr-1.5 rounded-lg p-1.5 text-[var(--text-secondary)] hover:bg-[var(--hover-bg)] focus-visible:outline-2 focus-visible:outline-[var(--accent-fill)] disabled:opacity-50"
@@ -258,7 +290,9 @@ export default function LogStudyModal({
                     </div>
 
                     <fieldset>
-                        <legend className="mb-2 text-sm font-medium">Review in</legend>
+                        <legend className="mb-2 text-sm font-medium">
+                            {isEditing ? "Move review to" : "Review in"}
+                        </legend>
                         <div className="grid grid-cols-4 gap-1 rounded-lg bg-[var(--page-bg)] p-1">
                             {REVIEW_OPTIONS.map((option) => (
                                 <label key={option.id} className="cursor-pointer">
@@ -333,7 +367,7 @@ export default function LogStudyModal({
                             disabled={isSaving}
                             className="h-10 rounded-lg bg-[var(--accent-fill)] px-5 text-sm font-semibold text-[#25120a] hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-fill)] disabled:opacity-60"
                         >
-                            {isSaving ? "Saving..." : "Save topic"}
+                            {isSaving ? "Saving..." : isEditing ? "Save changes" : "Save topic"}
                         </button>
                     </footer>
                 </form>

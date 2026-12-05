@@ -31,6 +31,7 @@ export default function ReviewSchedulePage() {
     } = useReviewSchedule();
     const [selectedReview, setSelectedReview] = useState<Review | null>(null);
     const [isLogStudyOpen, setIsLogStudyOpen] = useState(false);
+    const [editingReview, setEditingReview] = useState<Review | null>(null);
 
     const [isDeleting, setIsDeleting] = useState(false);
     const [markingReviewId, setMarkingReviewId] = useState<string | null>(null);
@@ -262,6 +263,10 @@ export default function ReviewSchedulePage() {
                                                 key={review.id}
                                                 review={review}
                                                 onRequestDelete={requestDeleteReview}
+                                                onRequestEdit={(item) => {
+                                                    setActionMessage(null);
+                                                    setEditingReview(item);
+                                                }}
                                                 onMarkReviewed={handleMarkReviewed}
                                                 markingReviewId={markingReviewId}
                                             />
@@ -319,6 +324,17 @@ export default function ReviewSchedulePage() {
                 <LogStudyModal
                     onClose={() => setIsLogStudyOpen(false)}
                     onSaved={refresh}
+                />
+            )}
+
+            {editingReview && (
+                <LogStudyModal
+                    review={editingReview}
+                    onClose={() => setEditingReview(null)}
+                    onSaved={() => {
+                        refresh();
+                        setActionMessage({ type: "success", text: "Changes saved." });
+                    }}
                 />
             )}
 

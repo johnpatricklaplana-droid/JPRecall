@@ -7,6 +7,7 @@ import ReviewActionMenu from "./ReviewActionMenu";
 type DynamicBoxProps = {
     review: Review;
     onRequestDelete: (review: Review) => void;
+    onRequestEdit: (review: Review) => void;
     onMarkReviewed: (review: Review) => void;
     markingReviewId: string | null;
 };
@@ -39,6 +40,7 @@ function getDaysOverdue(value: string) {
 export default function DynamicBox({
     review,
     onRequestDelete,
+    onRequestEdit,
     onMarkReviewed,
     markingReviewId,
 }: Readonly<DynamicBoxProps>) {
@@ -94,6 +96,7 @@ export default function DynamicBox({
             <ReviewActionMenu
                 review={review}
                 onDelete={onRequestDelete}
+                onEdit={onRequestEdit}
                 onMarkReviewed={onMarkReviewed}
                 isMarking={markingReviewId === review.id}
             />
