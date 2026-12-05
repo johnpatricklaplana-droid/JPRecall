@@ -1,7 +1,8 @@
+import { CircleCheck, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { supabase } from "../lib/supbase";
-import ReviewSchedulePicker from "./ReviewSchedulePicker";
 import {
+    REVIEW_OPTIONS,
     formatDate,
     getMinimumReviewDate,
     parseInputDate,
@@ -31,6 +32,7 @@ export default function LogStudyModal({
     const onCloseRef = useRef(onClose);
     const isSavingRef = useRef(isSaving);
     const minDate = getMinimumReviewDate();
+    const reviewDate = resolveReviewDate(interval, customDate);
 
     onCloseRef.current = onClose;
     isSavingRef.current = isSaving;
@@ -106,7 +108,6 @@ export default function LogStudyModal({
             return;
         }
 
-        const reviewDate = resolveReviewDate(interval, customDate);
         if (!parseInputDate(reviewDate)) {
             setDateError("Choose a valid review date.");
             return;
@@ -154,9 +155,12 @@ export default function LogStudyModal({
         }
     };
 
+    const fieldClass =
+        "h-11 w-full rounded-lg border bg-[var(--page-bg)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-fill)]";
+
     return (
         <div
-            className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4 backdrop-blur-sm sm:p-6"
+            className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-[var(--overlay)] p-4"
             onClick={(event) => {
                 if (event.target === event.currentTarget) requestClose();
             }}
@@ -166,176 +170,125 @@ export default function LogStudyModal({
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="log-study-title"
-                aria-describedby="log-study-description"
-                className="flex max-h-[min(90vh,780px)] w-full max-w-[560px] flex-col overflow-hidden rounded-2xl border border-[#E1E4EC] bg-white shadow-2xl shadow-slate-900/25"
+                className="my-auto w-full max-w-[420px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-6 text-[var(--text-primary)] shadow-xl"
             >
-                <header className="flex items-start justify-between gap-4 px-5 pb-1 pt-5 sm:px-6 sm:pt-6">
-                    <div className="min-w-0 flex-1">
-                        <h2
-                            id="log-study-title"
-                            className="text-xl font-semibold tracking-tight text-[#14161F]"
-                        >
-                            Log study
-                        </h2>
-                        <p
-                            id="log-study-description"
-                            className="mt-1 text-sm text-[#6B7185]"
-                        >
-                            Record a topic and choose when you want to review it.
-                        </p>
-                    </div>
+                <header className="flex items-center justify-between">
+                    <h2 id="log-study-title" className="text-lg font-semibold">
+                        Log study
+                    </h2>
                     <button
                         type="button"
                         aria-label="Close log study dialog"
                         onClick={requestClose}
                         disabled={isSaving}
-                        className="shrink-0 rounded-lg p-1.5 text-[#8A90A2] transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="-mr-1.5 rounded-lg p-1.5 text-[var(--text-secondary)] hover:bg-[var(--hover-bg)] focus-visible:outline-2 focus-visible:outline-[var(--accent-fill)] disabled:opacity-50"
                     >
-                        <svg
-                            aria-hidden="true"
-                            className="h-5 w-5"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth={1.8}
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="m6 6 12 12M18 6 6 18"
-                            />
-                        </svg>
+                        <X size={18} aria-hidden="true" />
                     </button>
                 </header>
 
-                <form
-                    onSubmit={handleSubmit}
-                    noValidate
-                    className="flex min-h-0 flex-1 flex-col"
-                >
-                    <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-5 py-5 sm:px-6">
-                        <div>
-                            <label
-                                htmlFor="log-study-topic"
-                                className="block text-[13px] font-medium text-[#2B2F40]"
-                            >
-                                What topic did you study?
-                            </label>
-                            <input
-                                ref={topicInputRef}
-                                id="log-study-topic"
-                                type="text"
-                                required
-                                value={topic}
-                                onChange={(event) => {
-                                    setTopic(event.target.value);
-                                    setTopicError("");
-                                    setConfirmation("");
-                                    setSaveError("");
-                                }}
-                                placeholder="e.g. Two Pointers, Sliding Window, Binary Search"
-                                aria-invalid={Boolean(topicError)}
-                                aria-describedby={
-                                    topicError ? "log-study-topic-error" : undefined
-                                }
-                                className={`mt-2 h-11 w-full rounded-[10px] border bg-white px-3.5 text-sm text-[#14161F] placeholder:text-[#9AA0B2] focus:outline-none focus:ring-[3px] ${topicError
-                                        ? "border-rose-400 focus:border-rose-400 focus:ring-rose-400/20"
-                                        : "border-[#D9DDE7] focus:border-blue-600 focus:ring-blue-600/15"
-                                    }`}
-                            />
-                            {topicError && (
-                                <p
-                                    id="log-study-topic-error"
-                                    className="mt-2 text-sm text-rose-600"
-                                >
-                                    {topicError}
-                                </p>
-                            )}
-                        </div>
-
-                        <ReviewSchedulePicker
-                            groupName="log-study-review-interval"
-                            interval={interval}
-                            customDate={customDate}
-                            dateError={dateError}
-                            onIntervalChange={(nextInterval) => {
-                                setInterval(nextInterval);
-                                setDateError("");
-                                setConfirmation("");
-                                setSaveError("");
+                <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-5">
+                    <div>
+                        <label htmlFor="log-study-topic" className="mb-2 block text-sm font-medium">
+                            Topic
+                        </label>
+                        <input
+                            ref={topicInputRef}
+                            id="log-study-topic"
+                            type="text"
+                            required
+                            value={topic}
+                            onChange={(event) => {
+                                setTopic(event.target.value);
+                                clearMessages();
                             }}
-                            onCustomDateChange={(nextDate) => {
-                                setCustomDate(nextDate);
-                                setDateError("");
-                                setConfirmation("");
-                                setSaveError("");
-                            }}
+                            placeholder="e.g. Binary Search"
+                            aria-invalid={Boolean(topicError)}
+                            aria-describedby={topicError ? "log-study-topic-error" : undefined}
+                            className={`${fieldClass} ${topicError ? "border-rose-500" : "border-[var(--border-subtle)]"}`}
                         />
-
-                        <div className="flex items-center gap-2 text-[13px] text-[#6B7185]">
-                            <svg
-                                aria-hidden="true"
-                                className="h-4 w-4 shrink-0 text-[#8A90A2]"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                                strokeWidth={1.75}
-                            >
-                                <circle cx="12" cy="12" r="9" />
-                                <path
-                                    strokeLinecap="round"
-                                    d="M12 11v5m0-8h.01"
-                                />
-                            </svg>
-                            <p>Missed reviews stay on your schedule until you revisit them.</p>
-                        </div>
-
-                        {saveError && (
-                            <p
-                                role="alert"
-                                className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-600"
-                            >
-                                {saveError}
-                            </p>
-                        )}
-                        {confirmation && (
-                            <p
-                                role="status"
-                                aria-live="polite"
-                                className="flex items-start gap-2 text-sm text-emerald-700"
-                            >
-                                <svg
-                                    aria-hidden="true"
-                                    className="mt-0.5 h-4 w-4 shrink-0"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                    strokeWidth={2}
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        d="m5 12.5 4.5 4.5L19 7.5"
-                                    />
-                                </svg>
-                                <span>{confirmation}</span>
+                        {topicError && (
+                            <p id="log-study-topic-error" role="alert" className="mt-2 text-sm text-[var(--rose-text)]">
+                                {topicError}
                             </p>
                         )}
                     </div>
 
-                    <footer className="flex flex-col-reverse gap-3 border-t border-[#E8EAF1] bg-[#FAFAFC] px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
+                    <fieldset>
+                        <legend className="mb-2 text-sm font-medium">Review in</legend>
+                        <div className="grid grid-cols-4 gap-1 rounded-lg bg-[var(--page-bg)] p-1">
+                            {REVIEW_OPTIONS.map((option) => (
+                                <label key={option.id} className="cursor-pointer">
+                                    <input
+                                        type="radio"
+                                        name="log-study-review-interval"
+                                        value={option.id}
+                                        checked={interval === option.id}
+                                        onChange={() => {
+                                            setInterval(option.id);
+                                            clearMessages();
+                                        }}
+                                        className="peer sr-only"
+                                    />
+                                    {/* A div, so the global radio-card style in index.css does not apply. */}
+                                    <div className="rounded-md py-2 text-center text-sm text-[var(--text-secondary)] peer-checked:bg-[var(--accent-fill)] peer-checked:font-semibold peer-checked:text-[#25120a] peer-focus-visible:outline-2 peer-focus-visible:outline-[var(--text-primary)]">
+                                        {option.id === "custom" ? "Custom" : option.label}
+                                    </div>
+                                </label>
+                            ))}
+                        </div>
+
+                        {interval === "custom" ? (
+                            <input
+                                type="date"
+                                aria-label="Review date"
+                                value={customDate}
+                                min={minDate}
+                                onChange={(event) => {
+                                    setCustomDate(event.target.value);
+                                    clearMessages();
+                                }}
+                                aria-invalid={Boolean(dateError)}
+                                aria-describedby={dateError ? "log-study-date-error" : undefined}
+                                className={`mt-3 ${fieldClass} ${dateError ? "border-rose-500" : "border-[var(--border-subtle)]"}`}
+                            />
+                        ) : (
+                            <p className="mt-2 text-xs text-[var(--text-secondary)]">
+                                Next review: {formatDate(reviewDate, { weekday: "short", month: "short", day: "numeric" })}
+                            </p>
+                        )}
+                        {dateError && (
+                            <p id="log-study-date-error" role="alert" className="mt-2 text-sm text-[var(--rose-text)]">
+                                {dateError}
+                            </p>
+                        )}
+                    </fieldset>
+
+                    {saveError && (
+                        <p role="alert" className="text-sm text-[var(--rose-text)]">
+                            {saveError}
+                        </p>
+                    )}
+                    {confirmation && (
+                        <p role="status" className="flex items-start gap-2 text-sm text-[var(--green-text)]">
+                            <CircleCheck size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+                            <span>{confirmation}</span>
+                        </p>
+                    )}
+
+                    <footer className="flex justify-end gap-2 pt-1">
                         <button
                             type="button"
                             onClick={requestClose}
                             disabled={isSaving}
-                            className="h-[38px] rounded-[9px] border border-[#D9DDE7] bg-white px-4 text-sm font-medium text-[#475569] transition-colors hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="h-10 rounded-lg px-4 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--hover-bg)] focus-visible:outline-2 focus-visible:outline-[var(--accent-fill)] disabled:opacity-50"
                         >
-                            Close
+                            Cancel
                         </button>
                         <button
                             type="submit"
                             disabled={isSaving}
-                            className="h-[38px] rounded-[9px] bg-blue-600 px-[18px] text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="h-10 rounded-lg bg-[var(--accent-fill)] px-5 text-sm font-semibold text-[#25120a] hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-fill)] disabled:opacity-60"
                         >
                             {isSaving ? "Saving..." : "Save topic"}
                         </button>
