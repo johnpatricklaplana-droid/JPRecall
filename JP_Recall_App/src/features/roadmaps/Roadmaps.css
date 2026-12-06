@@ -283,8 +283,9 @@
 
 .rm-node-remove:hover,
 .rm-edge-remove:hover {
-    background: #fef2f2;
-    color: #b91c1c;
+    border-color: var(--danger-hover-bg);
+    background: var(--danger-hover-bg);
+    color: #fff;
 }
 
 .rm-edge-remove {
@@ -393,8 +394,8 @@
 }
 
 .rm-tool--danger:hover:not(:disabled) {
-    background: #fef2f2;
-    color: #b91c1c;
+    background: var(--danger-hover-bg);
+    color: #fff;
 }
 
 .rm-hint,

@@ -68,7 +68,7 @@ export default function MemoryTopicRow({
                         type="button"
                         aria-label={`Delete ${topic.name}`}
                         onClick={() => onRequestDelete(topic)}
-                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-red-600 transition-colors hover:bg-red-50 hover:text-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-red-600 transition-colors hover:bg-[var(--danger-hover-bg)] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                     >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>

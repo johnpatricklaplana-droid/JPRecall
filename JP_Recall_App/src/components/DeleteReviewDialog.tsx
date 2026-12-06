@@ -26,7 +26,7 @@ export default function DeleteReviewDialog({
                 className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl shadow-slate-900/20"
             >
                 <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-700">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-600 text-white shadow-sm">
                         <Trash2 className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>

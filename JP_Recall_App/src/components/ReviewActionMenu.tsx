@@ -65,7 +65,7 @@ export default function ReviewActionMenu({
                         type="button"
                         disabled={isMarking}
                         onClick={() => onMarkReviewed(review)}
-                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-emerald-600 transition hover:bg-emerald-50 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-[var(--green-text)] transition-colors hover:bg-[var(--green-soft)] hover:text-[var(--green-text)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <Check className="h-4 w-4" aria-hidden="true" />
                         {isMarking ? "Marking..." : "Mark as reviewed"}
@@ -76,7 +76,7 @@ export default function ReviewActionMenu({
                     <button
                         type="button"
                         onClick={() => onDelete(review)}
-                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-red-600 transition hover:bg-red-50 hover:text-red-700"
+                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-red-600 transition-colors hover:bg-[var(--danger-hover-bg)] hover:text-white"
                     >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                         Delete
