@@ -1,4 +1,4 @@
-import { Brain, CalendarDays, ChevronDown, Menu, Network, X } from "lucide-react";
+import { Brain, CalendarDays, ChevronDown, Menu, Network, Sparkles, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import ProfileAvatar from "./ProfileAvatar";
@@ -136,6 +136,21 @@ export default function Sidebar() {
                                     aria-hidden="true"
                                 />
                                 <span>Long-term memory</span>
+                            </NavLink>
+                        </li>
+                        <li>
+                            <NavLink
+                                to="/assistant"
+                                end
+                                onClick={() => setOpen(false)}
+                                className={({ isActive }) => isActive ? active : idle}
+                            >
+                                <Sparkles
+                                    className={icon}
+                                    strokeWidth={1.75}
+                                    aria-hidden="true"
+                                />
+                                <span>AI Assistant</span>
                             </NavLink>
                         </li>
                         <li>
