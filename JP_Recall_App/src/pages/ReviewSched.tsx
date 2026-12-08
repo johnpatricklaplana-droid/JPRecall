@@ -47,13 +47,9 @@ export default function ReviewSchedulePage() {
         setActionMessage(null);
 
         try {
-            const { data, error } = await supabase
-                .from("to_review")
-                .update({ is_reviewed: true })
-                .eq("id", review.id)
-                .eq("is_reviewed", false)
-                .select("id")
-                .maybeSingle();
+            const { data, error } = await supabase.rpc("mark_topic_reviewed", {
+                p_review_id: review.id,
+            });
 
             if (error) {
                 console.error("Failed to mark topic as reviewed:", error);

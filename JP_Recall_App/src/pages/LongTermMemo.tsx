@@ -48,9 +48,9 @@ export default function LongTermMemoryPage() {
         try {
             const { data, error } = await supabase
                 .from("to_review")
-                .delete()
+                .update({ deleted_at: new Date().toISOString() })
                 .eq("id", selectedTopic.id)
-                .eq("is_reviewed", true)
+                .is("deleted_at", null)
                 .select("id")
                 .maybeSingle();
 
@@ -125,6 +125,7 @@ export default function LongTermMemoryPage() {
                 })
                 .eq("id", topic.id)
                 .eq("is_reviewed", true)
+                .is("deleted_at", null)
                 .select("id")
                 .maybeSingle();
 
@@ -145,7 +146,6 @@ export default function LongTermMemoryPage() {
                 return;
             }
 
-            removeTopic(topic.id);
             setReschedulingTopicId(null);
             setActionMessage({
                 type: "success",

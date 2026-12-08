@@ -2,20 +2,27 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "../../lib/supbase";
 import type { Review } from "../../types/types";
 
+type MemoryRow = {
+    created_at: string;
+    to_review: Omit<Review, "created_at"> | Omit<Review, "created_at">[] | null;
+};
+
 export function useMemoryTopics(search: string) {
     const [topics, setTopics] = useState<Review[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [fetchError, setFetchError] = useState<string | null>(null);
 
     useEffect(() => {
-        const fetchReviewedTopics = async () => {
+        const fetchMemoryTopics = async () => {
             setIsLoading(true);
             setFetchError(null);
 
             const { data, error } = await supabase
-                .from("to_review")
-                .select("id,name,scheduled_at,created_at,is_reviewed")
-                .eq("is_reviewed", true)
+                .from("long_term_memory")
+                .select(
+                    "created_at, to_review!inner(id,name,scheduled_at,is_reviewed,link)"
+                )
+                .is("to_review.deleted_at", null)
                 .order("created_at", { ascending: false });
 
             if (error) {
@@ -23,13 +30,20 @@ export function useMemoryTopics(search: string) {
                 setFetchError("Unable to load your memory library.");
                 setTopics([]);
             } else {
-                setTopics(data ?? []);
+                const rows = (data ?? []) as unknown as MemoryRow[];
+                const mapped = rows.flatMap(row => {
+                    const review = Array.isArray(row.to_review)
+                        ? row.to_review[0]
+                        : row.to_review;
+                    return review ? [{ ...review, created_at: row.created_at }] : [];
+                });
+                setTopics(mapped);
             }
 
             setIsLoading(false);
         };
 
-        void fetchReviewedTopics();
+        void fetchMemoryTopics();
     }, []);
 
     const filteredTopics = useMemo(
