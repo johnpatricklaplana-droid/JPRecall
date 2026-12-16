@@ -66,7 +66,10 @@ export default function DynamicBox({
                 : "Upcoming";
 
     return (
-        <article className="relative flex min-w-0 items-center gap-3 rounded-[18px] bg-[var(--surface-muted)] px-[18px] py-3">
+        <article
+            id={`review-${review.id}`}
+            tabIndex={-1}
+            className="relative outline-none flex min-w-0 items-center gap-3 rounded-[18px] bg-[var(--surface-muted)] px-[18px] py-3">
             <div className="min-w-0 flex-1">
                 <h3 title={review.name} className="truncate text-[15px] font-semibold text-slate-900">
                     {link ? (

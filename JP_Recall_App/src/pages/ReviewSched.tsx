@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Plus, Search, TriangleAlert } from "lucide-react";
 import { supabase } from "../lib/supbase";
 import DeleteReviewDialog from "../components/DeleteReviewDialog";
 import DynamicBox from "../components/DynamicBox";
 import LogStudyModal from "../components/LogStudyModal";
 import ReviewScheduleSummary from "../components/ReviewScheduleSummary";
+import ReviewSearchPalette from "../components/ReviewSearchPalette";
 import SkeletonBlock from "../components/SkeletonBlock";
 import { useReviewSchedule } from "../features/review-schedule/useReviewSchedule";
+import { useScheduleSearch } from "../features/review-schedule/useScheduleSearch";
 import type { Review } from "../types/types";
 
 type ActionMessage = {
@@ -38,6 +40,63 @@ export default function ReviewSchedulePage() {
 
     const [deleteError, setDeleteError] = useState<string | null>(null);
     const [actionMessage, setActionMessage] = useState<ActionMessage | null>(null);
+
+    const search = useScheduleSearch();
+    const isDialogOpen = isLogStudyOpen || Boolean(editingReview) || Boolean(selectedReview);
+
+    const openSearch = search.open;
+    const [jumpToId, setJumpToId] = useState<string | null>(null);
+
+    // Scroll to the topic picked in search, loading more of the list until it is there.
+    useEffect(() => {
+        if (!jumpToId || isLoading) return;
+
+        if (reviews.some(review => review.id === jumpToId)) {
+            const row = document.getElementById(`review-${jumpToId}`);
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            row?.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+            row?.focus({ preventScroll: true });
+            // An outline that fades, so the eye finds the row.
+            row?.animate(
+                [
+                    { boxShadow: "0 0 0 2px var(--accent-fill)", offset: 0 },
+                    { boxShadow: "0 0 0 2px var(--accent-fill)", offset: 0.7 },
+                    { boxShadow: "0 0 0 2px transparent", offset: 1 },
+                ],
+                { duration: 2400 }
+            );
+            setJumpToId(null);
+        } else if (hasMoreReviews && !loadMoreError) {
+            if (!isLoadingMore) void loadMore();
+        } else {
+            setJumpToId(null);
+            setActionMessage({ type: "error", text: "Couldn't load that topic. Please try again." });
+        }
+    }, [jumpToId, reviews, isLoading, isLoadingMore, hasMoreReviews, loadMoreError, loadMore]);
+
+    // "/" or Ctrl/Cmd+K opens search from anywhere on the page.
+    useEffect(() => {
+        const handleShortcut = (event: KeyboardEvent) => {
+            const target = event.target as HTMLElement;
+            const isTyping = target.closest("input, textarea, select, [contenteditable='true']");
+            const isShortcut =
+                ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") ||
+                (event.key === "/" && !isTyping && !event.ctrlKey && !event.metaKey);
+
+            if (!isShortcut || isDialogOpen) return;
+            event.preventDefault();
+            if (!search.isOpen) openSearch();
+        };
+
+        document.addEventListener("keydown", handleShortcut);
+        return () => document.removeEventListener("keydown", handleShortcut);
+    });
+
+    const requestEditReview = (review: Review) => {
+        setActionMessage(null);
+        setEditingReview(review);
+    };
 
     // Mark a topic as reviewed.
     const handleMarkReviewed = async (review: Review) => {
@@ -170,7 +229,10 @@ export default function ReviewSchedulePage() {
                         <button
                             type="button"
                             aria-label="Search"
-                            className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                            aria-haspopup="dialog"
+                            title="Search (press /)"
+                            onClick={openSearch}
+                            className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 text-slate-900 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                         >
                             <Search className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
                         </button>
@@ -259,10 +321,7 @@ export default function ReviewSchedulePage() {
                                                 key={review.id}
                                                 review={review}
                                                 onRequestDelete={requestDeleteReview}
-                                                onRequestEdit={(item) => {
-                                                    setActionMessage(null);
-                                                    setEditingReview(item);
-                                                }}
+                                                onRequestEdit={requestEditReview}
                                                 onMarkReviewed={handleMarkReviewed}
                                                 markingReviewId={markingReviewId}
                                             />
@@ -315,6 +374,23 @@ export default function ReviewSchedulePage() {
                     </div>
                 </div>
             </div>
+
+            {search.isOpen && (
+                <ReviewSearchPalette
+                    query={search.query}
+                    onQueryChange={search.setQuery}
+                    topics={search.topics}
+                    results={search.results}
+                    error={search.error}
+                    onRetry={search.reload}
+                    onClose={search.close}
+                    onSelect={(review) => {
+                        search.close();
+                        setLoadMoreError(null);
+                        setJumpToId(review.id);
+                    }}
+                />
+            )}
 
             {isLogStudyOpen && (
                 <LogStudyModal

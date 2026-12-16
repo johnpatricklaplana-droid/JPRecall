@@ -33,6 +33,11 @@ export function useReviewSchedule() {
     const scheduleDateRef = useRef("");
     const loadedTodayRef = useRef(0);
     const loadedOtherRef = useRef(0);
+    const loadedIdsRef = useRef(new Set<string>());
+
+    useEffect(() => {
+        loadedIdsRef.current = new Set(reviews.map(review => review.id));
+    }, [reviews]);
 
     const refresh = useCallback(() => {
         setRefreshKey(current => current + 1);
@@ -160,9 +165,12 @@ export function useReviewSchedule() {
                     ? "past"
                     : "future";
         requestVersionRef.current += 1;
-        if (status === "today") {
+        // Search can remove a topic the list has not loaded yet. The paging
+        // positions only move when a loaded one goes away.
+        const wasLoaded = loadedIdsRef.current.delete(review.id);
+        if (wasLoaded && status === "today") {
             loadedTodayRef.current = Math.max(0, loadedTodayRef.current - 1);
-        } else {
+        } else if (wasLoaded) {
             loadedOtherRef.current = Math.max(0, loadedOtherRef.current - 1);
         }
         setReviews(currentReviews =>
