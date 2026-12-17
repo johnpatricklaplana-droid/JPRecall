@@ -20,7 +20,12 @@ import ConnectionEdge from "../../components/ConnectionEdge";
 import { getRoadmap } from "../../services/roadmapService";
 import { toFlowElements } from "../../services/roadmapGraph";
 import { FIT_VIEW_OPTIONS } from "../../types/viewOptions";
-import type { ConnectionEdgeType, RoadmapDocument, SkillNodeType } from "../../types/roadmapTypes";
+import {
+    SKILL_STATUS_LABELS,
+    type ConnectionEdgeType,
+    type RoadmapDocument,
+    type SkillNodeType,
+} from "../../types/roadmapTypes";
 
 type LoadState =
     | { status: "loading" }
@@ -30,10 +35,13 @@ type LoadState =
 const viewEdgeTypes = { connection: ConnectionEdge };
 
 const ViewSkillNode = memo(({ data }: NodeProps<SkillNodeType>) => (
-    <div className={`rm-view-node${data.status ? " rm-view-node--completed" : ""}`}>
+    <div className={`rm-view-node rm-view-node--${data.status}`}>
         <Handle type="target" position={Position.Left} className="rm-view-handle" isConnectable={false} />
         <strong className="rm-view-node-title">{data.title}</strong>
-        {data.status && (
+        {data.status === "in_progress" && (
+            <span className="rm-node-badge">{SKILL_STATUS_LABELS.in_progress}</span>
+        )}
+        {data.status === "completed" && (
             <span
                 className="rm-view-node-rating"
                 aria-label={`Rating ${data.rating ?? 0} out of 5`}
@@ -227,7 +235,7 @@ export default function RoadmapViewerPage() {
         );
     }
 
-    const completedCount = nodes.filter((node) => node.data.status).length;
+    const completedCount = nodes.filter((node) => node.data.status === "completed").length;
     const ratedNodes = nodes.filter((node) => node.data.rating !== null);
     const averageRating = ratedNodes.length
         ? ratedNodes.reduce((total, node) => total + (node.data.rating ?? 0), 0) / ratedNodes.length

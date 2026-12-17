@@ -2,7 +2,7 @@ import { Handle, NodeToolbar, Position, type NodeProps } from "@xyflow/react";
 import { Plus, Star, X } from "lucide-react";
 import { memo, useEffect, useRef, useState, type MouseEvent } from "react";
 import { useSkillActions } from "../services/skillActions";
-import { MAX_TITLE_LENGTH, SKILL_STATUSES, type SkillNodeType } from "../types/roadmapTypes";
+import { MAX_TITLE_LENGTH, SKILL_STATUSES, SKILL_STATUS_LABELS, type SkillNodeType } from "../types/roadmapTypes";
 
 function TitleInput({ id, title }: Readonly<{ id: string; title: string }>) {
     const { finishEditing } = useSkillActions();
@@ -57,7 +57,7 @@ function SkillNode({ id, data, selected }: NodeProps<SkillNodeType>) {
 
     const className = [
         "rm-node",
-        data.status ? "rm-node--completed" : "",
+        `rm-node--${data.status}`,
         selected ? "is-selected" : "",
         actions.linkSourceId === id ? "is-link-source" : "",
     ].join(" ");
@@ -74,11 +74,13 @@ function SkillNode({ id, data, selected }: NodeProps<SkillNodeType>) {
             ) : (
                 <div className="rm-node-title">{data.title}</div>
             )}
-            <span className="rm-sr-only">
-                Status: {data.status ? "Completed" : "Not Started"}
-            </span>
+            {data.status === "in_progress" ? (
+                <span className="rm-node-badge">{SKILL_STATUS_LABELS.in_progress}</span>
+            ) : (
+                <span className="rm-sr-only">Status: {SKILL_STATUS_LABELS[data.status]}</span>
+            )}
 
-            {data.status && (
+            {data.status === "completed" && (
                 <div className="rm-stars nodrag nopan" role="group" aria-label="Rating">
                     {[1, 2, 3, 4, 5].map((star) => (
                         <button
@@ -133,13 +135,13 @@ function SkillNode({ id, data, selected }: NodeProps<SkillNodeType>) {
                     <div className="rm-status-picker nodrag nopan" role="group" aria-label="Skill status">
                         {SKILL_STATUSES.map((status) => (
                             <button
-                                key={status.label}
+                                key={status}
                                 type="button"
-                                aria-pressed={data.status === status.value}
-                                onClick={run(() => actions.setStatus(id, status.value))}
+                                aria-pressed={data.status === status}
+                                onClick={run(() => actions.setStatus(id, status))}
                             >
-                                <span className={status.value ? "rm-swatch rm-swatch--completed" : "rm-swatch"} aria-hidden="true" />
-                                {status.label}
+                                <span className={`rm-swatch rm-swatch--${status}`} aria-hidden="true" />
+                                {SKILL_STATUS_LABELS[status]}
                             </button>
                         ))}
                     </div>

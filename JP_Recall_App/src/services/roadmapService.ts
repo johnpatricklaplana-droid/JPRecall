@@ -33,7 +33,7 @@ export async function listRoadmaps(): Promise<RoadmapSummary[]> {
         title: row.title,
         updatedAt: row.updated_at,
         totalSkills: row.roadmap_nodes.length,
-        completedSkills: row.roadmap_nodes.filter((node) => node.status).length,
+        completedSkills: row.roadmap_nodes.filter((node) => node.status === "completed").length,
     }));
 }
 

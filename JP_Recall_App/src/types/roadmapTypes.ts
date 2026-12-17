@@ -1,12 +1,15 @@
 import type { Edge, Node } from "@xyflow/react";
 
-/** Matches the BOOLEAN column: true = Completed, false = Not Started. */
-export type SkillStatus = boolean;
+/** Matches the VARCHAR column roadmap_nodes.status. */
+export type SkillStatus = "not_started" | "in_progress" | "completed";
 
-export const SKILL_STATUSES: ReadonlyArray<{ value: SkillStatus; label: string }> = [
-    { value: false, label: "Not Started" },
-    { value: true, label: "Completed" },
-];
+export const SKILL_STATUS_LABELS: Record<SkillStatus, string> = {
+    not_started: "Not Started",
+    in_progress: "In Progress",
+    completed: "Completed",
+};
+
+export const SKILL_STATUSES = Object.keys(SKILL_STATUS_LABELS) as SkillStatus[];
 
 export const MAX_TITLE_LENGTH = 150;
 

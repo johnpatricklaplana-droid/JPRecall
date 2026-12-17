@@ -105,7 +105,7 @@ function Canvas({
                     type: "skill",
                     position,
                     selected: true,
-                    data: { title: DEFAULT_TITLE, status: false, rating: null },
+                    data: { title: DEFAULT_TITLE, status: "not_started", rating: null },
                 },
             ]);
             setEdges((current) => current.map((edge) => ({ ...edge, selected: false })));
@@ -154,7 +154,7 @@ function Canvas({
                 updateData(id, (data) => ({
                     ...data,
                     status,
-                    rating: status ? data.rating : null,
+                    rating: status === "completed" ? data.rating : null,
                 })),
             setRating: (id, rating) => updateData(id, (data) => ({ ...data, rating })),
             addChild: (id) => {

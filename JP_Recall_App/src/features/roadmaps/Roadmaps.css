@@ -199,6 +199,25 @@
     font-weight: 600;
 }
 
+.rm-node--in_progress {
+    border-color: var(--in-progress-border);
+    background: var(--in-progress-border);
+    color: #fff;
+    align-items: center;
+    text-align: center;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.rm-node-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #25120a;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
 .rm-node.is-selected {
     border-color: var(--text-primary);
 }
@@ -337,6 +356,11 @@
 .rm-swatch--completed {
     border-color: var(--accent-fill);
     background: var(--accent-fill);
+}
+
+.rm-swatch--in_progress {
+    border-color: var(--in-progress-border);
+    background: var(--in-progress-border);
 }
 
 /* NodeToolbar is rendered outside .rm-node, so it needs the colors again. */
@@ -673,6 +697,18 @@
     border-color: var(--accent-fill);
     background: var(--accent-fill);
     color: #25120a;
+}
+
+.rm-view-node--in_progress {
+    width: 168px;
+    border: 2px solid var(--in-progress-border);
+    background: var(--in-progress-border);
+    color: #fff;
+}
+
+.rm-view-node--in_progress .rm-view-node-title {
+    font-size: 14px;
+    font-weight: 700;
 }
 
 .rm-view-node-title {
