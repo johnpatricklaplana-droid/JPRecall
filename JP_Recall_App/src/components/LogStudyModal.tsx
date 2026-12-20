@@ -223,7 +223,7 @@ export default function LogStudyModal({
             >
                 <header className="flex items-center justify-between">
                     <h2 id="log-study-title" className="text-lg font-semibold">
-                        {isEditing ? "Edit review" : "Log study"}
+                        {isEditing ? "Edit review" : "Add a topic to review"}
                     </h2>
                     <button
                         type="button"
@@ -251,7 +251,7 @@ export default function LogStudyModal({
                                 setTopic(event.target.value);
                                 clearMessages();
                             }}
-                            placeholder="e.g. Binary Search"
+                            placeholder="e.g. History"
                             aria-invalid={Boolean(topicError)}
                             aria-describedby={topicError ? "log-study-topic-error" : undefined}
                             className={`${fieldClass} ${topicError ? "border-rose-500" : "border-[var(--border-subtle)]"}`}
@@ -277,7 +277,7 @@ export default function LogStudyModal({
                                 setLink(event.target.value);
                                 clearMessages();
                             }}
-                            placeholder="e.g. youtube.com/watch?v=..."
+                            placeholder="Paste a link"
                             aria-invalid={Boolean(linkError)}
                             aria-describedby={linkError ? "log-study-link-error" : undefined}
                             className={`${fieldClass} ${linkError ? "border-rose-500" : "border-[var(--border-subtle)]"}`}
@@ -367,7 +367,7 @@ export default function LogStudyModal({
                             disabled={isSaving}
                             className="h-10 rounded-lg bg-[var(--accent-fill)] px-5 text-sm font-semibold text-[#25120a] hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-fill)] disabled:opacity-60"
                         >
-                            {isSaving ? "Saving..." : isEditing ? "Save changes" : "Save topic"}
+                            {isSaving ? "Saving..." : isEditing ? "Save changes" : "Add topic"}
                         </button>
                     </footer>
                 </form>

@@ -243,7 +243,7 @@ export default function ReviewSchedulePage() {
                             className="inline-flex h-12 items-center gap-2 rounded-full bg-blue-600 px-6 text-sm font-bold text-white transition-colors hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                         >
                             <Plus className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
-                            Log study
+                            Add topic
                         </button>
                     </header>
 

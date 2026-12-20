@@ -4,7 +4,7 @@ JPRecall is a web application for planning and managing study reviews. It gives 
 
 The app is built for a practical review workflow rather than large-course management:
 
-1. Log what you studied.
+1. Add a topic you want to review.
 2. Choose 1 day, 3 days, 1 week, or a custom date for the next review.
 3. Review active topics from a daily schedule.
 4. Mark completed topics as reviewed.
@@ -13,9 +13,9 @@ The app is built for a practical review workflow rather than large-course manage
 
 ## Product pages
 
-### Log Study
+### Add a Topic to Review
 
-Create a topic and schedule its next review. The page validates the topic name and prevents past or invalid review dates.
+Add a topic and schedule its next review. The page validates the topic name and prevents past or invalid review dates.
 
 ### Review Schedule
 
