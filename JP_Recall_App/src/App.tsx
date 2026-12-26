@@ -10,6 +10,7 @@ import AiAssistantPage from "./pages/AiAssistant";
 import LoginPage from "./LoginPage";
 import ProfilePage from "./ProfilePage";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import RevengeListPage from "./pages/RevengeList";
 
 // Loaded only when needed, so React Flow does not slow down the other pages.
 const RoadmapListPage = lazy(() => import("./features/roadmaps/RoadmapListPage"));
@@ -124,6 +125,7 @@ export default function App() {
                     <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
                         <Route path="/long-term-memory" element={<LongTermMemoryPage />} />
                         <Route path="/review" element={<ReviewSchedulePage />} />
+                        <Route path="/revenge-list" element={<RevengeListPage />} />
                         <Route path="/assistant" element={<AiAssistantPage />} />
                         <Route path="/roadmaps" element={<RoadmapListPage />} />
                         <Route path="/roadmaps/:roadmapId/view" element={<RoadmapViewerPage />} />
