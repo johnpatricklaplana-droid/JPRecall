@@ -13,6 +13,7 @@ import {
 } from "../helpers/dateHelper";
 import type { Review } from "../types/types";
 import { useMemoryTopics } from "../features/memory-library/useMemoryTopics";
+import MemoryStats from "../components/memory/MemoryStats";
 
 type ActionMessage = {
     type: "success" | "error";
@@ -21,7 +22,7 @@ type ActionMessage = {
 
 export default function LongTermMemoryPage() {
     const [search, setSearch] = useState("");
-    const { filteredTopics, isLoading, fetchError, removeTopic } =
+    const { topics, filteredTopics, isLoading, fetchError, removeTopic } =
         useMemoryTopics(search);
     const [selectedTopic, setSelectedTopic] = useState<Review | null>(null);
     const [isDeleting, setIsDeleting] = useState(false);
@@ -164,34 +165,26 @@ export default function LongTermMemoryPage() {
 
     return (
         <>
-            <div className="min-h-screen bg-[#F7F8FB] font-sans">
+            <div className="min-h-screen bg-[#F7F8FB] font-content">
                 <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-8">
-                    <header className="flex flex-wrap items-baseline gap-3">
+                    <header className="flex flex-wrap items-center gap-3">
                         <h1 className="mr-auto text-[30px] font-bold tracking-tight text-slate-900">
                             Memory library
                         </h1>
-                        <span className="text-[13px] text-slate-500">
-                            {isLoading ? (
-                                <SkeletonBlock className="h-3 w-16" />
-                            ) : fetchError ? (
-                                "— topics"
-                            ) : (
-                                `${filteredTopics.length} topics`
-                            )}
-                        </span>
+                        <div className="flex h-[46px] w-full items-center gap-3 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-4 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 sm:w-56">
+                            <Search size={16} className="shrink-0 text-slate-500" aria-hidden="true" />
+                            <input
+                                type="search"
+                                value={search}
+                                onChange={(event) => setSearch(event.target.value)}
+                                placeholder="Search topics"
+                                aria-label="Search your memory library"
+                                className="h-full w-full min-w-0 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500"
+                            />
+                        </div>
                     </header>
 
-                    <div className="mt-5 flex h-12 items-center gap-3 rounded-full border border-slate-200 px-5 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20">
-                        <Search size={18} className="shrink-0 text-slate-500" aria-hidden="true" />
-                        <input
-                            type="search"
-                            value={search}
-                            onChange={(event) => setSearch(event.target.value)}
-                            placeholder="Search your memory library..."
-                            aria-label="Search your memory library"
-                            className="h-full w-full min-w-0 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500"
-                        />
-                    </div>
+                    {!isLoading && !fetchError && <MemoryStats topics={topics} />}
 
                     <div className="mt-5">
                         {isLoading ? (
@@ -205,7 +198,7 @@ export default function LongTermMemoryPage() {
                                     <div
                                         key={index}
                                         aria-hidden="true"
-                                        className={`${MEMORY_ROW_GRID} min-h-[68px] rounded-[18px] bg-[var(--surface-muted)] py-3`}
+                                        className={`${MEMORY_ROW_GRID} min-h-[62px] rounded-[10px] border border-[var(--border-subtle)] bg-[var(--surface-muted)] py-2`}
                                     >
                                         <SkeletonBlock className="h-4 w-2/5 max-w-56" />
                                         <div className="flex justify-end gap-2">

@@ -49,7 +49,7 @@ export default function Sidebar() {
     return (
         <>
             {/* Mobile top bar */}
-            <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-slate-200 bg-white px-4 md:hidden">
+            <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-slate-200 bg-[var(--sidebar-bg)] px-4 md:hidden">
                 <div className="flex items-center gap-2">
                     <img
                         src={logoMark}
@@ -83,7 +83,7 @@ export default function Sidebar() {
             {/* Sidebar */}
             <aside
                 aria-label="Primary"
-                className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-slate-200 bg-white transition-transform duration-200 md:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"
+                className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-slate-200 bg-[var(--sidebar-bg)] transition-transform duration-200 md:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"
                     }`}
             >
                 {/* Brand */}

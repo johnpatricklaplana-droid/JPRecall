@@ -59,6 +59,7 @@ export function useMemoryTopics(search: string) {
     }, []);
 
     return {
+        topics,
         filteredTopics,
         isLoading,
         fetchError,
