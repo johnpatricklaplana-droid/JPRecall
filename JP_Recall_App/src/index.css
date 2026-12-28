@@ -1,8 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 @theme {
   --font-sans: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-content: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --color-blue-50: #fff0e9;
   --color-blue-100: #ffe0d3;
   --color-blue-200: #ffc4ad;
@@ -51,6 +52,12 @@
   --stat-card-blue: #eef5f5;
   --stat-card-green: #eef5f0;
   --stat-card-rose: #f8f0ef;
+  --sidebar-bg: #FFFFFF;
+  --status-overdue: #E05252;
+  --status-today: #E5B842;
+  --status-upcoming: #4F86F7;
+  --status-overdue-text: #B91C1C;
+  --status-today-text: #8A5A00;
 }
 
 :root[data-theme="dark"] {
@@ -91,6 +98,9 @@
   --stat-card-blue: #23343a;
   --stat-card-green: #26372f;
   --stat-card-rose: #382a2e;
+  --sidebar-bg: #27272D;
+  --status-overdue-text: #FF7272;
+  --status-today-text: #FFCC33;
 }
 
 body {

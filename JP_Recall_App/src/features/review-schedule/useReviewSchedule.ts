@@ -19,6 +19,62 @@ const EMPTY_REVIEW_COUNTS: ReviewCounts = {
     future: 0,
 };
 
+type ScheduleBucket = "today" | "past" | "future";
+
+type ScheduleCursor = {
+    bucketIndex: number;
+    offsets: Record<ScheduleBucket, number>;
+};
+
+const SCHEDULE_BUCKETS: ScheduleBucket[] = ["today", "past", "future"];
+
+const createScheduleCursor = (): ScheduleCursor => ({
+    bucketIndex: 0,
+    offsets: { today: 0, past: 0, future: 0 },
+});
+
+async function fetchOrderedReviews(
+    todayDate: string,
+    pageSize: number,
+    cursor: ScheduleCursor
+) {
+    const nextCursor: ScheduleCursor = {
+        bucketIndex: cursor.bucketIndex,
+        offsets: { ...cursor.offsets },
+    };
+    const reviews: Review[] = [];
+
+    while (nextCursor.bucketIndex < SCHEDULE_BUCKETS.length && reviews.length < pageSize) {
+        const bucketIndex = nextCursor.bucketIndex;
+        const bucket = SCHEDULE_BUCKETS[bucketIndex];
+        const remaining = pageSize - reviews.length;
+        const offset = nextCursor.offsets[bucket];
+        let query = supabase
+            .from("to_review")
+            .select("*")
+            .eq("is_reviewed", false);
+
+        if (bucket === "today") query = query.eq("scheduled_at", todayDate);
+        if (bucket === "past") query = query.lt("scheduled_at", todayDate);
+        if (bucket === "future") query = query.gt("scheduled_at", todayDate);
+
+        const { data, error } = await query
+            .order("scheduled_at", { ascending: true })
+            .order("id", { ascending: true })
+            .range(offset, offset + remaining - 1);
+
+        if (error) return { data: null, error, cursor: nextCursor };
+
+        const page = (data ?? []) as Review[];
+        reviews.push(...page);
+        nextCursor.offsets[bucket] += page.length;
+
+        if (page.length < remaining) nextCursor.bucketIndex += 1;
+    }
+
+    return { data: reviews, error: null, cursor: nextCursor };
+}
+
 export function useReviewSchedule() {
     const [reviews, setReviews] = useState<Review[]>([]);
     const [reviewCounts, setReviewCounts] = useState<ReviewCounts>(EMPTY_REVIEW_COUNTS);
@@ -31,8 +87,7 @@ export function useReviewSchedule() {
     const isLoadingMoreRef = useRef(false);
     const requestVersionRef = useRef(0);
     const scheduleDateRef = useRef("");
-    const loadedTodayRef = useRef(0);
-    const loadedOtherRef = useRef(0);
+    const scheduleCursorRef = useRef<ScheduleCursor>(createScheduleCursor());
     const loadedIdsRef = useRef(new Set<string>());
 
     useEffect(() => {
@@ -57,25 +112,21 @@ export function useReviewSchedule() {
             setReviewCounts(EMPTY_REVIEW_COUNTS);
             const todayDate = toInputDate(new Date());
             scheduleDateRef.current = todayDate;
-            loadedTodayRef.current = 0;
-            loadedOtherRef.current = 0;
+            scheduleCursorRef.current = createScheduleCursor();
 
             try {
-                const [todayPageResult, otherCountResult, pastCountResult, futureCountResult] =
+                const [pageResult, todayCountResult, pastCountResult, futureCountResult] =
                     await Promise.all([
-                        supabase
-                            .from("to_review")
-                            .select("*", { count: "exact" })
-                            .eq("is_reviewed", false)
-                            .eq("scheduled_at", todayDate)
-                            .order("scheduled_at", { ascending: true })
-                            .order("id", { ascending: true })
-                            .range(0, PAGE_SIZE - 1),
+                        fetchOrderedReviews(
+                            todayDate,
+                            PAGE_SIZE,
+                            scheduleCursorRef.current
+                        ),
                         supabase
                             .from("to_review")
                             .select("id", { count: "exact", head: true })
                             .eq("is_reviewed", false)
-                            .neq("scheduled_at", todayDate),
+                            .eq("scheduled_at", todayDate),
                         supabase
                             .from("to_review")
                             .select("id", { count: "exact", head: true })
@@ -89,8 +140,8 @@ export function useReviewSchedule() {
                     ]);
 
                 const queryError =
-                    todayPageResult.error ??
-                    otherCountResult.error ??
+                    pageResult.error ??
+                    todayCountResult.error ??
                     pastCountResult.error ??
                     futureCountResult.error;
 
@@ -102,41 +153,17 @@ export function useReviewSchedule() {
                     return;
                 }
 
-                const todayReviews = todayPageResult.data ?? [];
-                const otherPageSize = Math.max(0, PAGE_SIZE - todayReviews.length);
-                let otherReviews: Review[] = [];
-
-                if (otherPageSize > 0) {
-                    const { data, error } = await supabase
-                        .from("to_review")
-                        .select("*")
-                        .eq("is_reviewed", false)
-                        .neq("scheduled_at", todayDate)
-                        .order("scheduled_at", { ascending: true })
-                        .order("id", { ascending: true })
-                        .range(0, otherPageSize - 1);
-
-                    if (error) {
-                        console.error("Failed to fetch the rest of the review schedule:", error);
-                        if (isMounted) {
-                            setFetchError("Unable to load your review schedule.");
-                        }
-                        return;
-                    }
-
-                    otherReviews = data ?? [];
-                }
-
                 if (isMounted && requestVersion === requestVersionRef.current) {
-                    loadedTodayRef.current = todayReviews.length;
-                    loadedOtherRef.current = otherReviews.length;
-                    setReviews([...todayReviews, ...otherReviews]);
+                    const firstPage: Review[] = pageResult.data ?? [];
+                    scheduleCursorRef.current = pageResult.cursor;
+                    setReviews(firstPage);
                     setReviewCounts({
                         total:
-                            (todayPageResult.count ?? todayReviews.length) +
-                            (otherCountResult.count ?? otherReviews.length),
+                            (todayCountResult.count ?? 0) +
+                            (pastCountResult.count ?? 0) +
+                            (futureCountResult.count ?? 0),
                         past: pastCountResult.count ?? 0,
-                        today: todayPageResult.count ?? 0,
+                        today: todayCountResult.count ?? 0,
                         future: futureCountResult.count ?? 0,
                     });
                 }
@@ -168,10 +195,11 @@ export function useReviewSchedule() {
         // Search can remove a topic the list has not loaded yet. The paging
         // positions only move when a loaded one goes away.
         const wasLoaded = loadedIdsRef.current.delete(review.id);
-        if (wasLoaded && status === "today") {
-            loadedTodayRef.current = Math.max(0, loadedTodayRef.current - 1);
-        } else if (wasLoaded) {
-            loadedOtherRef.current = Math.max(0, loadedOtherRef.current - 1);
+        if (wasLoaded) {
+            scheduleCursorRef.current.offsets[status] = Math.max(
+                0,
+                scheduleCursorRef.current.offsets[status] - 1
+            );
         }
         setReviews(currentReviews =>
             currentReviews.filter(item => item.id !== review.id)
@@ -201,63 +229,21 @@ export function useReviewSchedule() {
         setLoadMoreError(null);
 
         try {
-            const todayDate = scheduleDateRef.current;
-            const todayRemaining = Math.max(
-                0,
-                reviewCounts.today - loadedTodayRef.current
+            const pageResult = await fetchOrderedReviews(
+                scheduleDateRef.current,
+                PAGE_SIZE,
+                scheduleCursorRef.current
             );
-            const todayPageSize = Math.min(PAGE_SIZE, todayRemaining);
-            let nextReviews: Review[] = [];
-            let todayLoaded = 0;
 
-            if (todayPageSize > 0) {
-                const { data, error } = await supabase
-                    .from("to_review")
-                    .select("*")
-                    .eq("is_reviewed", false)
-                    .eq("scheduled_at", todayDate)
-                    .order("scheduled_at", { ascending: true })
-                    .order("id", { ascending: true })
-                    .range(
-                        loadedTodayRef.current,
-                        loadedTodayRef.current + todayPageSize - 1
-                    );
-
-                if (requestVersion !== requestVersionRef.current) return;
-                if (error) {
-                    console.error("Failed to load more today's reviews:", error);
-                    setLoadMoreError("Unable to load more reviews.");
-                    return;
-                }
-                nextReviews = data ?? [];
-                todayLoaded = nextReviews.length;
+            if (requestVersion !== requestVersionRef.current) return;
+            if (pageResult.error) {
+                console.error("Failed to load more reviews:", pageResult.error);
+                setLoadMoreError("Unable to load more reviews.");
+                return;
             }
 
-            const otherPageSize = PAGE_SIZE - nextReviews.length;
-            if (otherPageSize > 0) {
-                const { data, error } = await supabase
-                    .from("to_review")
-                    .select("*")
-                    .eq("is_reviewed", false)
-                    .neq("scheduled_at", todayDate)
-                    .order("scheduled_at", { ascending: true })
-                    .order("id", { ascending: true })
-                    .range(
-                        loadedOtherRef.current,
-                        loadedOtherRef.current + otherPageSize - 1
-                    );
-
-                if (requestVersion !== requestVersionRef.current) return;
-                if (error) {
-                    console.error("Failed to load more reviews:", error);
-                    setLoadMoreError("Unable to load more reviews.");
-                    return;
-                }
-                nextReviews = [...nextReviews, ...(data ?? [])];
-                loadedOtherRef.current += data?.length ?? 0;
-            }
-
-            loadedTodayRef.current += todayLoaded;
+            scheduleCursorRef.current = pageResult.cursor;
+            const nextReviews: Review[] = pageResult.data ?? [];
             setReviews(currentReviews => [...currentReviews, ...nextReviews]);
             if (nextReviews.length === 0) {
                 setReviewCounts(currentCounts => ({
@@ -279,7 +265,6 @@ export function useReviewSchedule() {
         isLoadingMore,
         loadMoreError,
         reviewCounts.total,
-        reviewCounts.today,
         reviews.length,
     ]);
 

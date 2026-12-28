@@ -219,28 +219,28 @@ export default function ReviewSchedulePage() {
 
     return (
         <>
-            <div className="relative min-h-screen overflow-x-clip bg-[#F6F7FC] font-sans">
-                <div className="relative mx-auto w-full max-w-5xl px-4 py-8 sm:px-8">
+            <div className="relative min-h-screen overflow-x-clip bg-[#F6F7FC] font-content">
+                <div className="relative mx-auto w-full max-w-[1120px] px-4 py-8 sm:px-8">
                     <header className="flex flex-wrap items-center gap-3">
-                        <h1 className="mr-auto text-[30px] font-bold tracking-tight text-slate-900">
+                        <h1 className="mr-auto font-sans text-[30px] font-bold tracking-tight text-slate-900">
                             Your week
                         </h1>
 
                         <button
                             type="button"
-                            aria-label="Search"
                             aria-haspopup="dialog"
                             title="Search (press /)"
                             onClick={openSearch}
-                            className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 text-slate-900 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                            className="flex h-10 w-full items-center gap-3 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-4 text-left text-sm text-[var(--text-secondary)] transition-colors hover:border-[var(--text-secondary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:w-60"
                         >
-                            <Search className="h-[18px] w-[18px]" strokeWidth={1.9} aria-hidden="true" />
+                            <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+                            Search topics
                         </button>
 
                         <button
                             type="button"
                             onClick={() => setIsLogStudyOpen(true)}
-                            className="inline-flex h-12 items-center gap-2 rounded-full bg-blue-600 px-6 text-sm font-bold text-white transition-colors hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-blue-600 px-5 text-sm font-bold text-white transition-colors hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                         >
                             <Plus className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
                             Add topic
@@ -255,17 +255,9 @@ export default function ReviewSchedulePage() {
                         />
 
                         <section className="min-w-0">
-                            <div className="flex items-center justify-between gap-3">
-                                <h2 className="text-[17px] font-semibold text-slate-900">
-                                    Review Schedule
-                                </h2>
-
-                                {!isLoading && !fetchError && (
-                                    <span aria-live="polite" className="text-xs tabular-nums text-slate-500">
-                                        Loaded {reviews.length} of {reviewCounts.total}
-                                    </span>
-                                )}
-                            </div>
+                            <h2 className="font-sans text-[17px] font-semibold text-slate-900">
+                                Review Schedule
+                            </h2>
 
                             <div className="mt-3">
                                 {isLoading ? (
@@ -315,7 +307,7 @@ export default function ReviewSchedulePage() {
                                         </p>
                                     </div>
                                 ) : (
-                                    <div className="space-y-2">
+                                    <div className="space-y-3">
                                         {reviews.map(review => (
                                             <DynamicBox
                                                 key={review.id}

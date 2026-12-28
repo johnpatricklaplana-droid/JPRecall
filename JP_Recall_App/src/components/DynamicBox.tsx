@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { Check, ExternalLink } from "lucide-react";
 import { getDateStatus, type DateStatus } from "../helpers/dateHelper";
 import { normalizeExternalUrl } from "../helpers/urlHelper";
 import type { Review } from "../types/types";
@@ -50,28 +50,28 @@ export default function DynamicBox({
     const daysOverdue =
         status === "past" ? getDaysOverdue(review.scheduled_at) : 0;
 
-    const styles: Record<DateStatus, { statusText: string }> = {
-        today: { statusText: "text-[var(--text-secondary)]" },
-        past: { statusText: "text-red-600" },
-        future: { statusText: "text-[var(--text-secondary)]" },
+    const statusColor: Record<DateStatus, string> = {
+        past: "text-[var(--status-overdue-text)]",
+        today: "text-[var(--status-today-text)]",
+        future: "text-[var(--text-secondary)]",
     };
-
-    const style = styles[status];
 
     const statusLabel =
         status === "past"
             ? `${daysOverdue} ${daysOverdue === 1 ? "day" : "days"} overdue`
             : status === "today"
                 ? "Today"
-                : "Upcoming";
+                : `Due ${formatScheduledDate(review.scheduled_at)}`;
+
+    const isMarking = markingReviewId === review.id;
 
     return (
         <article
             id={`review-${review.id}`}
             tabIndex={-1}
-            className="relative outline-none flex min-w-0 items-center gap-3 rounded-[18px] bg-[var(--surface-muted)] px-[18px] py-3">
+            className="relative flex min-w-0 items-center gap-3 rounded-[18px] bg-[var(--surface-muted)] px-[18px] py-3 outline-none">
             <div className="min-w-0 flex-1">
-                <h3 title={review.name} className="truncate text-[15px] font-semibold text-slate-900">
+                <h3 title={review.name} className="truncate font-sans text-[15px] font-semibold text-slate-900">
                     {link ? (
                         <a
                             href={link}
@@ -88,20 +88,35 @@ export default function DynamicBox({
                     )}
                 </h3>
 
-                <p className="mt-1 text-xs text-slate-500">
-                    Due {formatScheduledDate(review.scheduled_at)}
-                    <span className={`ml-3 font-semibold ${style.statusText}`}>
-                        {statusLabel}
-                    </span>
+                <p className={`mt-1.5 text-xs font-semibold ${statusColor[status]}`}>
+                    {statusLabel}
                 </p>
             </div>
+
+            <button
+                type="button"
+                aria-label={`Mark ${review.name} as reviewed`}
+                title="Mark as reviewed"
+                disabled={markingReviewId !== null}
+                onClick={() => onMarkReviewed(review)}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--green-soft)] hover:text-[var(--green-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+                {isMarking ? (
+                    <span
+                        aria-hidden="true"
+                        className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none"
+                    />
+                ) : (
+                    <Check className="h-5 w-5" aria-hidden="true" />
+                )}
+            </button>
 
             <ReviewActionMenu
                 review={review}
                 onDelete={onRequestDelete}
                 onEdit={onRequestEdit}
                 onMarkReviewed={onMarkReviewed}
-                isMarking={markingReviewId === review.id}
+                isMarking={isMarking}
             />
         </article>
     );
