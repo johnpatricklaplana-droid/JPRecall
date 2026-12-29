@@ -41,6 +41,8 @@
   --green-text: #047857;
   --in-progress-border: #2563eb;
   --danger-hover-bg: #dc2626;
+  --danger-text: #B91C1C;
+  --danger-border: #F3B4B4;
   --inverse-bg: #1B1B1F;
   --inverse-text: #FFFFFF;
   --inverse-hover: #34343A;
@@ -87,6 +89,8 @@
   --green-text: #9dc8b2;
   --in-progress-border: #60a5fa;
   --danger-hover-bg: #dc2626;
+  --danger-text: #FF8A8A;
+  --danger-border: #7A3B40;
   --inverse-bg: #F2F2F4;
   --inverse-text: #1B1B1F;
   --inverse-hover: #DCDCE0;

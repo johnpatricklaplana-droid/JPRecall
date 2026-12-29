@@ -6,7 +6,7 @@ function getAuthCallbackUrl() {
 }
 
 export async function register(email: string, password: string) {
-    
+
     const { data, error } = await supabase.auth.signUp({
         email: email,
         password: password,
@@ -15,7 +15,7 @@ export async function register(email: string, password: string) {
         }
     });
 
-    if(error) {
+    if (error) {
         throw error;
     }
 
@@ -55,4 +55,18 @@ export async function loginWithGoogle() {
     if (error) {
         throw error;
     }
+}
+
+/** Permanently deletes the signed-in user and all of their data. */
+export async function deleteAccount() {
+    const { error } = await supabase.rpc("delete_my_account", { p_confirm: "DELETE" });
+
+    if (error) {
+        // The reply can get lost after the database has already deleted the account.
+        const { error: userError } = await supabase.auth.getUser();
+        if (userError?.code !== "user_not_found") throw error;
+    }
+
+    // "local" clears this device's session first, so it works even if the request fails.
+    await supabase.auth.signOut({ scope: "local" });
 }

@@ -1,4 +1,4 @@
-import { Brain, CalendarDays, ChevronDown, Menu, Network, Sparkles, Swords, X } from "lucide-react";
+import { Brain, CalendarDays, ChevronDown, Menu, Network, Swords, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import ProfileAvatar from "./ProfileAvatar";
@@ -147,21 +147,6 @@ export default function Sidebar() {
                             >
                                 <Swords className={icon} strokeWidth={1.75} aria-hidden="true" />
                                 <span>Revenge list</span>
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink
-                                to="/assistant"
-                                end
-                                onClick={() => setOpen(false)}
-                                className={({ isActive }) => isActive ? active : idle}
-                            >
-                                <Sparkles
-                                    className={icon}
-                                    strokeWidth={1.75}
-                                    aria-hidden="true"
-                                />
-                                <span>AI Assistant</span>
                             </NavLink>
                         </li>
                         <li>

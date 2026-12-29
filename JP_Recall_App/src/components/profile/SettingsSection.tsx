@@ -16,11 +16,11 @@ export default function SettingsSection({
     return (
         <section
             className={`rounded-[18px] p-5 ${danger
-                ? "border border-[var(--rose-text)]"
+                ? "border border-[var(--danger-border)]"
                 : "bg-[var(--surface-muted)]"
                 }`}
         >
-            <h2 className={`text-base font-semibold ${danger ? "text-[var(--rose-text)]" : "text-slate-900"}`}>
+            <h2 className={`text-base font-semibold ${danger ? "text-[var(--danger-text)]" : "text-slate-900"}`}>
                 {title}
             </h2>
             <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">

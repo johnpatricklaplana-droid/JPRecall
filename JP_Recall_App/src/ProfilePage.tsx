@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { LogOut, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import DeleteAccountDialog from "./components/profile/DeleteAccountDialog";
 import LogoutConfirmationDialog from "./components/profile/LogoutConfirmationDialog";
 import ProfileAvatar from "./components/ProfileAvatar";
 import SettingsSection from "./components/profile/SettingsSection";
@@ -20,6 +21,7 @@ export default function ProfilePage() {
     const [isLoggingOut, setIsLoggingOut] = useState(false);
     const [showLogoutConfirmation, setShowLogoutConfirmation] = useState(false);
     const [error, setError] = useState("");
+    const [showDeleteAccount, setShowDeleteAccount] = useState(false);
 
     useEffect(() => {
         let isMounted = true;
@@ -174,7 +176,7 @@ export default function ProfilePage() {
                                 <div className="pb-3">
                                     <div
                                         role="alert"
-                                        className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-600"
+                                        className="rounded-lg border border-[var(--danger-border)] px-3 py-2.5 text-sm text-[var(--danger-text)]"
                                     >
                                         {error}
                                     </div>
@@ -183,7 +185,7 @@ export default function ProfilePage() {
                         </div>
                     </SettingsSection>
 
-                    {/* Delete account (visual only, no action attached) */}
+                    {/* Delete account */}
                     <SettingsSection
                         title="Delete account"
                         description="Permanently remove your account."
@@ -197,7 +199,9 @@ export default function ProfilePage() {
 
                                 <button
                                     type="button"
-                                    className="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-red-600 px-5 text-[13px] font-semibold text-red-600 transition-colors hover:bg-red-50 hover:text-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
+                                    onClick={() => setShowDeleteAccount(true)}
+                                    disabled={isLoading}
+                                    className="inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--danger-border)] px-5 text-[13px] font-semibold text-[var(--danger-text)] transition-colors enabled:hover:border-[var(--danger-hover-bg)] enabled:hover:bg-[var(--danger-hover-bg)] enabled:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--danger-text)] disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                                     Delete account
@@ -215,6 +219,10 @@ export default function ProfilePage() {
                     onCancel={closeLogoutConfirmation}
                     onConfirm={() => void handleLogout()}
                 />
+            )}
+
+            {showDeleteAccount && (
+                <DeleteAccountDialog onClose={() => setShowDeleteAccount(false)} />
             )}
         </>
     );

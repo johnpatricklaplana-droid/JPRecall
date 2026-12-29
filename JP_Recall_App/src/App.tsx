@@ -6,7 +6,6 @@ import Sidebar from "./components/Sidebar";
 import RegisterPage from "./RegisterPage";
 import AuthCallback from "./AuthCallback";
 import LongTermMemoryPage from "./pages/LongTermMemo";
-import AiAssistantPage from "./pages/AiAssistant";
 import LoginPage from "./LoginPage";
 import ProfilePage from "./ProfilePage";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -126,7 +125,6 @@ export default function App() {
                         <Route path="/long-term-memory" element={<LongTermMemoryPage />} />
                         <Route path="/review" element={<ReviewSchedulePage />} />
                         <Route path="/revenge-list" element={<RevengeListPage />} />
-                        <Route path="/assistant" element={<AiAssistantPage />} />
                         <Route path="/roadmaps" element={<RoadmapListPage />} />
                         <Route path="/roadmaps/:roadmapId/view" element={<RoadmapViewerPage />} />
                         <Route path="/roadmaps/:roadmapId" element={<RoadmapEditorPage />} />
