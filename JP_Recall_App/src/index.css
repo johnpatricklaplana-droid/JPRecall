@@ -12,6 +12,53 @@
   --color-blue-500: #e8602b;
   --color-blue-600: #ff7a45;
   --color-blue-700: #a83c10;
+  --color-red-400: #d50000;
+  --color-red-500: #d50000;
+  --color-red-600: #d50000;
+  --color-red-700: #a80000;
+  --color-rose-400: #d50000;
+  --color-rose-500: #d50000;
+}
+
+/* Delete buttons with a label: solid alarm red, darker on hover. */
+@utility btn-danger {
+  background-color: var(--danger-fill);
+  color: #fff;
+  transition: background-color 150ms ease-out;
+
+  &:hover:not(:disabled) {
+    background-color: var(--danger-fill-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--danger-text);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+/* Icon-only delete buttons: no background, the icon turns alarm red on hover. */
+@utility icon-danger {
+  color: var(--text-secondary);
+  transition: color 150ms ease-out;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    color: var(--danger-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
 }
 
 :root {
@@ -32,17 +79,18 @@
   --accent-text: #A83C10;
   --accent-fill: #FF7A45;
   --accent-hover: #FF8F63;
-  --rose-soft: #FFF1EC;
-  --rose-border: #F2C4B2;
-  --rose-text: #A83C10;
-  --rose-fill: #f43f5e;
-  --rose-hover: #e11d48;
+  --rose-soft: #FFEBEB;
+  --rose-border: #F2A0A0;
+  --rose-text: #D50000;
+  --rose-fill: #D50000;
+  --rose-hover: #A80000;
   --green-soft: #ecfdf5;
   --green-text: #047857;
   --in-progress-border: #2563eb;
-  --danger-hover-bg: #dc2626;
-  --danger-text: #B91C1C;
-  --danger-border: #F3B4B4;
+  --danger-text: #D50000;
+  --danger-border: #F2A0A0;
+  --danger-fill: #D50000;
+  --danger-fill-hover: #A80000;
   --inverse-bg: #1B1B1F;
   --inverse-text: #FFFFFF;
   --inverse-hover: #34343A;
@@ -55,10 +103,10 @@
   --stat-card-green: #eef5f0;
   --stat-card-rose: #f8f0ef;
   --sidebar-bg: #FFFFFF;
-  --status-overdue: #E05252;
+  --status-overdue: #D50000;
   --status-today: #E5B842;
   --status-upcoming: #4F86F7;
-  --status-overdue-text: #B91C1C;
+  --status-overdue-text: #D50000;
   --status-today-text: #8A5A00;
 }
 
@@ -80,17 +128,19 @@
   --accent-text: #FF9B73;
   --accent-fill: #FF7A45;
   --accent-hover: #FF8F63;
-  --rose-soft: #3B2A23;
-  --rose-border: #6B4535;
-  --rose-text: #FF9B73;
-  --rose-fill: #a9515d;
-  --rose-hover: #bd6370;
+  --rose-soft: #3A1D1F;
+  --rose-border: #8A2A2A;
+  --rose-text: #FF453A;
+  --rose-fill: #D50000;
+  --rose-hover: #A80000;
   --green-soft: #293a35;
   --green-text: #9dc8b2;
   --in-progress-border: #60a5fa;
-  --danger-hover-bg: #dc2626;
-  --danger-text: #FF8A8A;
-  --danger-border: #7A3B40;
+  --danger-text: #FF453A;
+  --danger-border: #8A2A2A;
+  --danger-fill: #D50000;
+  --danger-fill-hover: #A80000;
+  --status-overdue: #FF453A;
   --inverse-bg: #F2F2F4;
   --inverse-text: #1B1B1F;
   --inverse-hover: #DCDCE0;
@@ -103,7 +153,7 @@
   --stat-card-green: #26372f;
   --stat-card-rose: #382a2e;
   --sidebar-bg: #27272D;
-  --status-overdue-text: #FF7272;
+  --status-overdue-text: #FF453A;
   --status-today-text: #FFCC33;
 }
 

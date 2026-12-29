@@ -26,7 +26,7 @@ export default function DeleteReviewDialog({
                 className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl shadow-slate-900/20"
             >
                 <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-600 text-white shadow-sm">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--danger-fill)] text-white">
                         <Trash2 className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
@@ -73,7 +73,7 @@ export default function DeleteReviewDialog({
                         type="button"
                         onClick={onConfirm}
                         disabled={isDeleting}
-                        className="flex items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex items-center justify-center gap-2 btn-danger rounded-xl px-5 py-2.5 text-sm font-semibold"
                     >
                         {isDeleting ? "Deleting..." : "Delete topic"}
                     </button>

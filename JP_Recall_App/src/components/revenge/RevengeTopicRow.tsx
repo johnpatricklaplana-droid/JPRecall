@@ -89,7 +89,7 @@ export default function RevengeTopicRow({
                         type="button"
                         aria-label={`Delete ${topic.topic}`}
                         onClick={() => onDelete(topic)}
-                        className={`${iconButton} hover:bg-[var(--danger-hover-bg)] hover:text-white`}
+                        className={`${iconButton} icon-danger`}
                     >
                         <Trash2 size={16} aria-hidden="true" />
                     </button>

@@ -97,11 +97,10 @@ export default function ReviewSchedulePicker({
                         onChange={(event) => onCustomDateChange(event.target.value)}
                         aria-invalid={!!dateError}
                         aria-describedby={dateError ? `${groupName}-date-error` : undefined}
-                        className={`mt-2 w-full rounded-lg border bg-white px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-1 sm:w-72 ${
-                            dateError
+                        className={`mt-2 w-full rounded-lg border bg-white px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-1 sm:w-72 ${dateError
                                 ? "border-red-400 focus:border-red-400 focus:ring-red-400"
                                 : "border-slate-200 focus:border-blue-600 focus:ring-blue-600"
-                        }`}
+                            }`}
                     />
                 </div>
             )}
@@ -110,7 +109,7 @@ export default function ReviewSchedulePicker({
                 <p
                     id={`${groupName}-date-error`}
                     role="alert"
-                    className="mt-2 text-sm text-red-600"
+                    className="mt-2 text-sm text-[var(--danger-text)]"
                 >
                     {dateError}
                 </p>

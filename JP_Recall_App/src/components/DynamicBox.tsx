@@ -143,7 +143,7 @@ export default function DynamicBox({
                     title="Delete"
                     disabled={isMarking}
                     onClick={() => onRequestDelete(review)}
-                    className={`${actionButton} ${revealOnHover} enabled:hover:text-[var(--status-overdue-text)]`}
+                    className={`${actionButton} ${revealOnHover} enabled:hover:text-[var(--danger-text)]`}
                 >
                     <Trash2 className="h-[18px] w-[18px]" aria-hidden="true" />
                 </button>

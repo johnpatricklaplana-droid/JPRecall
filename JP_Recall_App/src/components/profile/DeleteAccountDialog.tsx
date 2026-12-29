@@ -55,7 +55,7 @@ export default function DeleteAccountDialog({ onClose }: Readonly<DeleteAccountD
                     autoComplete="off"
                     autoCapitalize="characters"
                     spellCheck={false}
-                    className="mt-1.5 h-11 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-3 text-sm focus:border-[var(--danger-hover-bg)] focus:outline-none focus:ring-1 focus:ring-[var(--danger-hover-bg)]"
+                    className="mt-1.5 h-11 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-3 text-sm focus:border-[var(--danger-fill)] focus:outline-none focus:ring-1 focus:ring-[var(--danger-fill)]"
                 />
 
                 {error && (
@@ -76,7 +76,7 @@ export default function DeleteAccountDialog({ onClose }: Readonly<DeleteAccountD
                     <button
                         type="submit"
                         disabled={!isConfirmed || isDeleting}
-                        className="h-10 rounded-lg bg-[var(--danger-hover-bg)] px-5 text-sm font-semibold text-white enabled:hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--danger-text)] disabled:cursor-not-allowed disabled:opacity-60"
+                        className="btn-danger h-10 rounded-lg px-5 text-sm font-semibold"
                     >
                         {isDeleting ? "Deleting..." : "Delete account"}
                     </button>

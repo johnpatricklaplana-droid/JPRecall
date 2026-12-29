@@ -96,7 +96,7 @@ export default function AuthCallback() {
             >
                 {error ? (
                     <>
-                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-red-400/20 bg-red-400/10 text-red-300">
+                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[var(--danger-border)] bg-[var(--rose-soft)] text-[var(--danger-text)]">
                             <TriangleAlert className="h-6 w-6" aria-hidden="true" />
                         </div>
                         <h1 className="mt-5 text-xl font-semibold tracking-tight">

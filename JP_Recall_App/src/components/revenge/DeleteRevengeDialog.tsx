@@ -52,7 +52,7 @@ export default function DeleteRevengeDialog({ topic, onConfirm, onClose }: Reado
                     type="button"
                     onClick={() => void handleDelete()}
                     disabled={isDeleting}
-                    className="h-10 rounded-lg bg-red-600 px-5 text-sm font-semibold text-white hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 disabled:opacity-60"
+                    className="btn-danger h-10 rounded-lg px-5 text-sm font-semibold"
                 >
                     {isDeleting ? "Deleting..." : "Delete"}
                 </button>

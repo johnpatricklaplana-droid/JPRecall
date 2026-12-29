@@ -294,17 +294,14 @@
 
 .rm-node-remove,
 .rm-edge-remove {
-    border: 1px solid #fecaca;
     border-radius: 999px;
-    background: #fff;
-    color: #dc2626;
+    background: var(--danger-fill);
+    color: #fff;
 }
 
 .rm-node-remove:hover,
 .rm-edge-remove:hover {
-    border-color: var(--danger-hover-bg);
-    background: var(--danger-hover-bg);
-    color: #fff;
+    background: var(--danger-fill-hover);
 }
 
 .rm-edge-remove {
@@ -414,12 +411,13 @@
 }
 
 .rm-tool--danger {
-    color: #dc2626;
+    color: var(--text-secondary);
 }
 
-.rm-tool--danger:hover:not(:disabled) {
-    background: var(--danger-hover-bg);
-    color: #fff;
+.rm-tool--danger:hover:not(:disabled),
+.rm-tool--danger:focus-visible {
+    background: transparent;
+    color: var(--danger-text);
 }
 
 .rm-hint,
