@@ -340,3 +340,13 @@ label:has(> input:checked) .label,
 label:has(> input:checked) .date {
   color: var(--picker-selected-text) !important;
 }
+
+@layer base {
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label:has(> input[type="radio"]) {
+    cursor: pointer;
+  }
+}
